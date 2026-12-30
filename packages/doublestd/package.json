@@ -1,6 +1,11 @@
 {
   "name": "doublestd",
   "version": "0.0.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/doublestd/nodejs.git",
+    "directory": "packages/doublestd"
+  },
   "files": [
     "dist"
   ],

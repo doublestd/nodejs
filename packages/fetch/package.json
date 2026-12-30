@@ -1,6 +1,11 @@
 {
   "name": "@doublestd/fetch",
   "version": "0.0.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/doublestd/nodejs.git",
+    "directory": "packages/fetch"
+  },
   "files": [
     "dist"
   ],
