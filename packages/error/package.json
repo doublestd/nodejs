@@ -1,6 +1,6 @@
 {
   "name": "@doublestd/error",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Turn thrown values into returned errors: attempt() for sync and async code, and toError() for unknown catch values.",
   "keywords": [
     "attempt",
