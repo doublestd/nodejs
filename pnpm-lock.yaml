@@ -227,6 +227,12 @@ importers:
 
   packages/doublestd:
     dependencies:
+      '@doublestd/env':
+        specifier: workspace:*
+        version: link:../env
+      '@doublestd/error':
+        specifier: workspace:*
+        version: link:../error
       '@doublestd/fetch':
         specifier: workspace:*
         version: link:../fetch
@@ -237,6 +243,37 @@ importers:
       tsdown:
         specifier: 'catalog:'
         version: 0.23.13(typescript@7.1.2)
+
+  packages/env:
+    dependencies:
+      '@standard-schema/spec':
+        specifier: 'catalog:'
+        version: 1.1.0
+    devDependencies:
+      '@types/node':
+        specifier: 'catalog:'
+        version: 26.6.12
+      tsdown:
+        specifier: 'catalog:'
+        version: 0.23.13(typescript@7.1.2)
+      vitest:
+        specifier: 'catalog:'
+        version: 5.1.2(@types/node@26.6.12)(vite@8.4.6(@types/node@26.6.12)(yaml@2.9.1))
+      zod:
+        specifier: 'catalog:'
+        version: 4.6.7
+
+  packages/error:
+    devDependencies:
+      '@types/node':
+        specifier: 'catalog:'
+        version: 26.6.12
+      tsdown:
+        specifier: 'catalog:'
+        version: 0.23.13(typescript@7.1.2)
+      vitest:
+        specifier: 'catalog:'
+        version: 5.1.2(@types/node@26.6.12)(vite@8.4.6(@types/node@26.6.12)(yaml@2.9.1))
 
   packages/fetch:
     dependencies:

@@ -98,6 +98,13 @@ symlinks into `.claude/skills/`; replace them with relative ones (`../../.agents
   `isLocalUrl` cases in `url.test.ts` for public hosts do real DNS lookups; don't add more of
   those.
 
+## `@doublestd/json`
+
+- Parsers and file readers are async by default, and each has a `*Sync` twin (`parseJson` /
+  `parseJsonSync`). Add both when adding one. The `stream*` functions are async only.
+- Bad input, failed reads and failed validation are returned as values. The only throw is the
+  `TypeError` from a `*Sync` function given an async schema: that's a caller bug.
+
 ## Docs
 
 - Code, comments, READMEs and changesets are in English.
