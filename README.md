@@ -20,7 +20,8 @@ A monorepo of focused libraries. Install the one you need, or all of them throug
 [Packages](#-packages) ·
 [Quick start](#-quick-start) ·
 [Development](#-development) ·
-[Releasing](#-releasing)
+[Releasing](#-releasing) ·
+[Contributing](.github/CONTRIBUTING.md)
 
 </div>
 
@@ -102,6 +103,11 @@ Releases are driven by [Changesets](https://github.com/changesets/changesets) an
 [pnpm](https://pnpm.io) · [Turborepo](https://turborepo.com) · [tsdown](https://tsdown.dev) ·
 [Vitest](https://vitest.dev) · [oxlint & oxfmt](https://oxc.rs) ·
 [Changesets](https://github.com/changesets/changesets)
+
+## 🤝 Contributing
+
+Issues and pull requests are welcome. Please read the
+[contributing guide](.github/CONTRIBUTING.md) first.
 
 ## 📄 License
 
