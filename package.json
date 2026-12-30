@@ -4,11 +4,17 @@
   "type": "module",
   "scripts": {
     "build": "turbo run build",
+    "test": "turbo run test",
+    "typecheck": "turbo run typecheck",
     "lint": "oxlint",
     "fmt": "oxfmt",
-    "fmt:check": "oxfmt --check"
+    "fmt:check": "oxfmt --check",
+    "changeset": "changeset",
+    "version-packages": "changeset version",
+    "release": "pnpm stage publish -r --no-git-checks && changeset git-tag"
   },
   "devDependencies": {
+    "@changesets/cli": "^3.2.0",
     "oxfmt": "^0.85.0",
     "oxlint": "^1.100.0",
     "turbo": "^2.11.18",
