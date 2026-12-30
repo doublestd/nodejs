@@ -26,6 +26,10 @@
       }
     }
   },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
   "scripts": {
     "build": "tsdown --format esm,cjs",
     "test": "vitest run",

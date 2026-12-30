@@ -16,8 +16,9 @@ Ask for the package name (`<name>`, lowercase, used as `@doublestd/<name>` and
   - set `repository.directory` to `packages/<name>`,
   - drop `dependencies` and the devDependencies the new package doesn't use (keep `tsdown`,
     `vitest` if it has tests, `@types/node` if it uses Node APIs).
-    Keep `type`, `files`, `exports`, `scripts` and `engines` as they are. Dependencies stay
-    `"catalog:"`; a new one goes into the `catalog` in `pnpm-workspace.yaml` first.
+    Keep `type`, `files`, `exports`, `scripts`, `engines` and `publishConfig` as they are.
+    Dependencies stay `"catalog:"`; a new one goes into the `catalog` in `pnpm-workspace.yaml`
+    first.
 - `tsconfig.json`: copy `packages/fetch/tsconfig.json`.
 - `src/index.ts`: the public exports.
 - `src/*.test.ts`: tests next to the code. No network: mock `fetch` and DNS.
@@ -52,6 +53,5 @@ In `packages/doublestd`:
 ## 5. Tell the user what's left
 
 CI can't publish a package that isn't on npm yet. The user has to stage its first version by hand
-(`npm stage publish --access public` in `packages/<name>`), approve it with 2FA, and then add a
-trusted publisher for it on npmjs.com (`doublestd/nodejs`, workflow `release.yml`, stage publish
-only). Don't run these yourself.
+(`npm stage publish` in `packages/<name>`), approve it with 2FA, and then add a trusted publisher
+for it on npmjs.com (`doublestd/nodejs`, workflow `release.yml`, stage publish only). Don't run these yourself.
