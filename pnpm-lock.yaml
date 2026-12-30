@@ -202,6 +202,10 @@ importers:
         version: 7.1.2
 
   packages/doublestd:
+    dependencies:
+      '@doublestd/fetch':
+        specifier: workspace:*
+        version: link:../fetch
     devDependencies:
       tsdown:
         specifier: ^0.23.13

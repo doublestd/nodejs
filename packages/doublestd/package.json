@@ -10,25 +10,25 @@
     "dist"
   ],
   "type": "module",
-  "main": "./dist/index.cjs",
-  "module": "./dist/index.mjs",
-  "types": "./dist/index.d.cts",
   "exports": {
-    ".": {
+    "./fetch": {
       "import": {
-        "types": "./dist/index.d.mts",
-        "default": "./dist/index.mjs"
+        "types": "./dist/fetch.d.mts",
+        "default": "./dist/fetch.mjs"
       },
       "require": {
-        "types": "./dist/index.d.cts",
-        "default": "./dist/index.cjs"
+        "types": "./dist/fetch.d.cts",
+        "default": "./dist/fetch.cjs"
       }
     }
   },
   "scripts": {
-    "build": "tsdown --format esm,cjs",
-    "prepublishOnly": "tsdown --format esm,cjs",
+    "build": "tsdown src/fetch.ts --format esm,cjs",
+    "prepublishOnly": "tsdown src/fetch.ts --format esm,cjs",
     "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@doublestd/fetch": "workspace:*"
   },
   "devDependencies": {
     "tsdown": "^0.23.13"
