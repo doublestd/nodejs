@@ -71,8 +71,9 @@ symlinks into `.claude/skills/`; replace them with relative ones (`../../.agents
   `dist/`.
 - `doublestd`'s `tsdown.config.ts` builds every `src/*.ts` as its own entry, so a new subpath needs
   no build change.
-- Each package ships its own copy of the root `LICENSE`, since npm only packs files in the package
-  directory. Keep the copies identical to the root file.
+- Each package's `LICENSE` is a relative symlink to the root one (`../../LICENSE`), since npm only
+  packs files in the package directory; `pnpm pack` writes the real file into the tarball. Create it
+  as a symlink, never a copy. On Windows that needs `core.symlinks=true` and Developer Mode.
 - `doublestd`'s typecheck and build read `@doublestd/*` from their built `dist`. Turbo builds
   dependencies first (`dependsOn: ["^build"]`); running `tsc` in `packages/doublestd` alone
   before a build fails.

@@ -96,7 +96,7 @@ chore(deps): bump tsdown to 0.24.0
 ## Adding a package
 
 1. Create `packages/<name>/` with a `package.json` named `@doublestd/<name>`, `src/index.ts`, a
-   copy of the root `LICENSE`, and a `tsconfig.json` and `tsdown.config.ts` copied from
+   `LICENSE` symlink to `../../LICENSE` (`ln -s ../../LICENSE LICENSE`), and a `tsconfig.json` and `tsdown.config.ts` copied from
    `packages/fetch/` (they extend `tsconfig.base.json` and `tsdown.config.base.ts` at the root). Copy the `exports`, `files`, `repository` and `scripts` fields from
    `packages/fetch/package.json`, and change `repository.directory`.
 2. Re-export it from `doublestd`: add `src/<name>.ts` with `export * from "@doublestd/<name>";`,
