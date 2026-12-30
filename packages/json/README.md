@@ -118,7 +118,7 @@ For a file, `streamJsonlFile(path, schema?)` opens it with `fs.createReadStream`
 closes it when the loop ends or breaks, and yields a failed open or read (`ENOENT` …) as the last
 item instead of throwing it:
 
-````ts
+```ts
 for await (const event of streamJsonlFile("events.jsonl", schema)) {
   if (event instanceof Error) {
     if (!("line" in event)) throw event; // the file couldn't be read
@@ -136,7 +136,7 @@ value per line skips most of the async overhead, and reads large files about 30%
 `streamJsonl` (faster than `readline` with `JSON.parse`). Records with an async schema are validated
 concurrently within a batch.
 
-```ts
+````ts
 import { streamJsonlFileBatches } from "@doublestd/json";
 
 for await (const batch of streamJsonlFileBatches("events.jsonl", schema)) {
