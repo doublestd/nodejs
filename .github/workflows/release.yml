@@ -1,0 +1,34 @@
+name: Release
+
+on:
+  push:
+    branches: [main]
+
+concurrency: ${{ github.workflow }}-${{ github.ref }}
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # Used by changesets to push tags and the version commit
+      id-token: write # Used for npm trusted publishing (OIDC)
+      pull-requests: write # Used by changesets to open the Version Packages PR
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          cache: true
+          run_install: true
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 24
+      - run: pnpm build
+      # Opens a "Version Packages" PR while changesets are pending. Once it's merged,
+      # stages the new versions on npm; a maintainer approves them on npmjs.com with 2FA.
+      - uses: changesets/action@8e7ff653316c02f4d48119ea3c54515d9625d65a # v2.2.0
+        with:
+          publish-script: pnpm run release
+          version-script: pnpm run version-packages
