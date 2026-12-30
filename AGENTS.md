@@ -67,6 +67,8 @@ symlinks into `.claude/skills/`; replace them with relative ones (`../../.agents
   dependencies first (`dependsOn: ["^build"]`); running `tsc` in `packages/doublestd` alone
   before a build fails.
 - `doublestd` has no root export on purpose. Add subpaths only.
+- Dependency versions live in the `catalog` of `pnpm-workspace.yaml`. Packages refer to them as
+  `"catalog:"`; add or bump a version there, not in a package's `package.json`.
 - Runtime dependencies end up in users' installs. `@doublestd/fetch` depends only on
   `@standard-schema/spec` (types only); test-only libraries such as `zod` stay in
   `devDependencies`.

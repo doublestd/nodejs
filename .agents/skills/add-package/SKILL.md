@@ -16,7 +16,8 @@ Ask for the package name (`<name>`, lowercase, used as `@doublestd/<name>` and
   - set `repository.directory` to `packages/<name>`,
   - drop `dependencies` and the devDependencies the new package doesn't use (keep `tsdown`,
     `vitest` if it has tests, `@types/node` if it uses Node APIs).
-    Keep `type`, `files`, `exports`, `scripts` and `engines` as they are.
+    Keep `type`, `files`, `exports`, `scripts` and `engines` as they are. Dependencies stay
+    `"catalog:"`; a new one goes into the `catalog` in `pnpm-workspace.yaml` first.
 - `tsconfig.json`: copy `packages/fetch/tsconfig.json`.
 - `src/index.ts`: the public exports.
 - `src/*.test.ts`: tests next to the code. No network: mock `fetch` and DNS.

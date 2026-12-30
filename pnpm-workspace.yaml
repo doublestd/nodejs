@@ -1,2 +1,11 @@
 packages:
   - packages/*
+
+# Shared dependency versions. Packages refer to them as "catalog:"; pnpm writes the
+# real range into package.json on publish.
+catalog:
+  "@standard-schema/spec": ^1.1.0
+  "@types/node": ^26.6.12
+  tsdown: ^0.23.13
+  vitest: ^5.1.2
+  zod: ^4.6.7

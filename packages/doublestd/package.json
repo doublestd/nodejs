@@ -43,6 +43,6 @@
     "@doublestd/json": "workspace:*"
   },
   "devDependencies": {
-    "tsdown": "^0.23.13"
+    "tsdown": "catalog:"
   }
 }
