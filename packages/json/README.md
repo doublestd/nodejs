@@ -136,7 +136,7 @@ value per line skips most of the async overhead, and reads large files about 30%
 `streamJsonl` (faster than `readline` with `JSON.parse`). Records with an async schema are validated
 concurrently within a batch.
 
-````ts
+```ts
 import { streamJsonlFileBatches } from "@doublestd/json";
 
 for await (const batch of streamJsonlFileBatches("events.jsonl", schema)) {
@@ -145,7 +145,9 @@ for await (const batch of streamJsonlFileBatches("events.jsonl", schema)) {
     event.type;
   }
 }
-``` Lines have no length limit, so only stream input whose size you trust.
+```
+
+Lines have no length limit, so only stream input whose size you trust.
 
 ## API
 
@@ -175,4 +177,3 @@ The `stream*` functions have no `Sync` version.
 ### Helpers
 
 - `stripJsonc(text)`: turns JSONC into plain JSON, or returns a `JsonParseError` for an unterminated block comment. Comments become spaces, so error positions still match the original text.
-````
