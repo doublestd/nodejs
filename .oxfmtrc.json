@@ -1,1 +1,1 @@
-{}
+{ "ignorePatterns": [".agents/skills/", ".claude/skills/"] }

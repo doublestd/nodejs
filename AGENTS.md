@@ -20,13 +20,28 @@ Run them all before calling a change done (the `check` skill does this).
 ## Skills
 
 Shared by Claude Code and Codex, in `.agents/skills/` (`.claude/skills/` links to the same
-files). Use them instead of improvising:
+files). Use them instead of improvising.
+
+This repository's own skills:
 
 | Skill         | Use it to                                                             |
 | ------------- | --------------------------------------------------------------------- |
 | `check`       | Run every CI check and fix what fails                                 |
 | `changeset`   | Add a changeset for a change to a published package                   |
 | `add-package` | Create a new `@doublestd/<name>` package and wire it into `doublestd` |
+
+Installed with the [skills CLI](https://skills.sh) and pinned in `skills-lock.json`:
+
+| Skill                             | From                  | Use it to                                 |
+| --------------------------------- | --------------------- | ----------------------------------------- |
+| `git-policy`                      | `ro80t/github-skills` | Decide whether a git write is allowed     |
+| `open-pr`, `auto-commit-and-push` | `ro80t/github-skills` | Commit and push (only when invoked)       |
+| `fix-coderabbit`                  | `ro80t/github-skills` | Fix CodeRabbit findings on a pull request |
+| `hush`, `hush-review`, `hush-fix` | `ro80t/hush`          | Write, review and fix comments            |
+
+Don't edit the installed ones by hand: update them with `pnpm exec skills update`. They are
+excluded from oxfmt so their hashes keep matching the lock file. The skills CLI writes absolute
+symlinks into `.claude/skills/`; replace them with relative ones (`../../.agents/skills/<name>`).
 
 ## Changesets and releases
 
@@ -69,5 +84,6 @@ files). Use them instead of improvising:
 ## Docs
 
 - Code, comments, READMEs and changesets are in English.
+- Comments follow the `hush` skill: self-documenting names, short comments that explain why.
 - When a package is added or its purpose changes, update the tables in `README.md` and
   `packages/doublestd/README.md`.
