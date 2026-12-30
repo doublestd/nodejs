@@ -1,6 +1,14 @@
+import type { StandardSchemaV1 } from "@standard-schema/spec";
 import { describe, expect, expectTypeOf, it } from "vitest";
 import { z } from "zod";
-import { JsonParseError, ValidationError, parseJson, parseJsonc, parseJsonl } from "./index";
+import {
+  JsonParseError,
+  ValidationError,
+  parseJson,
+  parseJsonc,
+  parseJsonl,
+  stripJsonc,
+} from "./index";
 
 const User = z.object({ name: z.string() });
 
@@ -79,5 +87,183 @@ describe("parseJsonl", () => {
     expect(error).toBeInstanceOf(ValidationError);
     expect((error as ValidationError).issues[0]?.path).toEqual([1, "name"]);
     expect(await parseJsonl("{", User)).toBeInstanceOf(JsonParseError);
+  });
+});
+
+const asyncUser: StandardSchemaV1<unknown, { name: string }> = {
+  "~standard": {
+    version: 1,
+    vendor: "test",
+    validate: async (value) =>
+      typeof value === "object" && value !== null && typeof (value as any).name === "string"
+        ? { value: value as { name: string } }
+        : { issues: [{ message: "not a user" }] },
+  },
+};
+
+describe("invalid input", () => {
+  const notJson = [
+    "",
+    "   ",
+    "{'a': 1}",
+    "{a: 1}",
+    "[1, 2",
+    '{"a": 1}}',
+    "1 2",
+    "NaN",
+    "undefined",
+    "0x10",
+    "01",
+    "+1",
+    '"\t"',
+    '"\\x41"',
+    "﻿{}",
+  ];
+
+  it.each(notJson)("parseJson rejects %j", (text) => {
+    expect(parseJson(text)).toBeInstanceOf(JsonParseError);
+  });
+
+  it.each(notJson)("parseJsonc rejects %j", (text) => {
+    expect(parseJsonc(text)).toBeInstanceOf(JsonParseError);
+  });
+
+  it.each([null, undefined, 1, {}, [], Buffer.from("{}")])(
+    "rejects non-string input %j without throwing",
+    async (input) => {
+      const text = input as unknown as string;
+      expect(parseJson(text)).toBeInstanceOf(JsonParseError);
+      expect(parseJsonc(text)).toBeInstanceOf(JsonParseError);
+      expect(parseJsonl(text)).toBeInstanceOf(JsonParseError);
+      expect(await parseJson(text, User)).toBeInstanceOf(JsonParseError);
+      expect(await parseJsonl(text, User)).toBeInstanceOf(JsonParseError);
+    },
+  );
+
+  it("keeps the SyntaxError as the cause", () => {
+    const error = parseJson("{") as JsonParseError;
+    expect(error.cause).toBeInstanceOf(SyntaxError);
+    expect(error.line).toBeUndefined();
+  });
+
+  it("does not throw on deeply nested input", () => {
+    expect(parseJson("[".repeat(100_000))).toBeInstanceOf(JsonParseError);
+    expect(parseJsonc("[".repeat(100_000))).toBeInstanceOf(JsonParseError);
+  });
+
+  it("does not pollute Object.prototype through __proto__", async () => {
+    const text = '{"__proto__": {"polluted": true}}';
+    parseJson(text);
+    parseJsonc(text);
+    parseJsonl(text);
+    await parseJson(text, z.any());
+    expect(({} as Record<string, unknown>).polluted).toBeUndefined();
+  });
+});
+
+describe("parseJsonc edge cases", () => {
+  it.each([
+    "[,]",
+    "{,}",
+    "[1,,]",
+    "[,1]",
+    "1,",
+    '{"a":1,,}',
+    "[ /* c */ , ]",
+    "[1, // c\n , ]",
+    '{"a" /* c */ : , }',
+    "/* only a comment */",
+    "// only a comment",
+    "[1] /* unterminated",
+    "[1] /*/",
+    "{} */",
+    "[1 / 2]",
+    '"unterminated',
+    '"a\nb"',
+  ])("rejects %j", (text) => {
+    expect(parseJsonc(text)).toBeInstanceOf(JsonParseError);
+  });
+
+  it("handles escapes and comment markers next to strings", () => {
+    expect(parseJsonc('["a\\\\" // c\n]')).toEqual(["a\\"]);
+    expect(parseJsonc('["\\"," , ]')).toEqual(['",']);
+    expect(parseJsonc('{"//": "/*", "*/": 1}')).toEqual({ "//": "/*", "*/": 1 });
+    expect(parseJsonc("[1/**/,/**/]")).toEqual([1]);
+    expect(parseJsonc('[[1,],{"a":[],},]')).toEqual([[1], { a: [] }]);
+    expect(parseJsonc("1 // c\r\n")).toBe(1);
+  });
+
+  it("keeps line numbers of errors after comments", () => {
+    const error = parseJsonc("/* a\nb */\n{x}") as JsonParseError;
+    expect(error).toBeInstanceOf(JsonParseError);
+    expect(error.message).toMatch(/line 3|position 11/);
+  });
+
+  it("strips many trailing commas in linear time", () => {
+    const big = `[${"[1,],".repeat(200_000)}]`;
+    const start = performance.now();
+    const value = parseJsonc(big);
+    expect(Array.isArray(value) && value.length).toBe(200_000);
+    expect(performance.now() - start).toBeLessThan(2000);
+  });
+});
+
+describe("parseJsonl edge cases", () => {
+  it.each([
+    ['{"a":1}\n{"b":', 2],
+    ["1\n2 3", 2],
+    ['{\n"a": 1\n}', 1],
+    ["1\n\n\nnope", 4],
+    ["1\r2", 1],
+    ["// c\n1", 1],
+    ["1,\n2", 1],
+  ] as const)("rejects %j at line %i", (text, line) => {
+    const error = parseJsonl(text);
+    expect(error).toBeInstanceOf(JsonParseError);
+    expect((error as JsonParseError).line).toBe(line);
+  });
+
+  it("skips whitespace-only lines", () => {
+    expect(parseJsonl(" \t\r\n\n1\n \n")).toEqual([1]);
+    expect(parseJsonl("\n\n")).toEqual([]);
+  });
+
+  it("reports a parse error before validating", async () => {
+    expect(await parseJsonl('{"name":1}\n{', User)).toBeInstanceOf(JsonParseError);
+  });
+
+  it("collects issues from every failing record", async () => {
+    const error = (await parseJsonl('{"name":1}\n{"name":"ok"}\n{}', User)) as ValidationError;
+    expect(error).toBeInstanceOf(ValidationError);
+    expect(error.issues.map((issue) => issue.path?.[0])).toEqual([0, 2]);
+  });
+
+  it("prefixes the index even when an issue has no path", async () => {
+    const error = (await parseJsonl('{"name":"a"}\n1', asyncUser)) as ValidationError;
+    expect(error.issues).toEqual([{ message: "not a user", path: [1] }]);
+  });
+});
+
+describe("async schemas", () => {
+  it("awaits async validation", async () => {
+    expect(await parseJson('{"name":"a"}', asyncUser)).toEqual({ name: "a" });
+    expect(await parseJsonc("[] // c", asyncUser)).toBeInstanceOf(ValidationError);
+    expect(await parseJsonl('{"name":"a"}', asyncUser)).toEqual([{ name: "a" }]);
+  });
+
+  it("joins issue messages into the error message", async () => {
+    const error = (await parseJson("1", asyncUser)) as ValidationError;
+    expect(error.message).toBe("not a user");
+  });
+});
+
+describe("stripJsonc", () => {
+  it("rejects non-string input", () => {
+    expect(stripJsonc(undefined as unknown as string)).toBeInstanceOf(JsonParseError);
+  });
+
+  it("keeps the text length so error positions still match", () => {
+    const text = '{"a": 1, /* c */ // d\n}';
+    expect((stripJsonc(text) as string).length).toBe(text.length);
   });
 });

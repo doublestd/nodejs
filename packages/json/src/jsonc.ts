@@ -1,4 +1,5 @@
 import { JsonParseError } from "./Error/JsonParseError";
+import { notStringError } from "./input";
 
 /**
  * Turns JSONC into plain JSON by removing `//` and `/* *\/` comments and
@@ -12,7 +13,9 @@ import { JsonParseError } from "./Error/JsonParseError";
  * JSON.parse(stripJsonc('{ "a": 1, // note\n }')); // { a: 1 }
  */
 export function stripJsonc(text: string): string | JsonParseError {
-  let out = "";
+  if (typeof text !== "string") return notStringError();
+  // An array, not string concatenation, so dropping a trailing comma is O(1).
+  const out: string[] = [];
   let pendingCommaAt = -1;
   let lastToken = "";
   let i = 0;
@@ -26,17 +29,17 @@ export function stripJsonc(text: string): string | JsonParseError {
         i += text[i] === "\\" ? 2 : 1;
       }
       i++;
-      out += text.slice(start, i);
+      out.push(text.slice(start, i));
       pendingCommaAt = -1;
       lastToken = '"';
       continue;
     }
 
     if (ch === "/" && next === "/") {
-      while (i < text.length && text[i] !== "\n") {
-        out += " ";
-        i++;
-      }
+      const end = text.indexOf("\n", i);
+      const stop = end === -1 ? text.length : end;
+      out.push(" ".repeat(stop - i));
+      i = stop;
       continue;
     }
 
@@ -44,7 +47,7 @@ export function stripJsonc(text: string): string | JsonParseError {
       const end = text.indexOf("*/", i + 2);
       if (end === -1) return new JsonParseError("Unterminated block comment.");
       // Keep newlines so line numbers in later errors stay right.
-      out += text.slice(i, end + 2).replace(/[^\n]/g, " ");
+      out.push(text.slice(i, end + 2).replace(/[^\n]/g, " "));
       i = end + 2;
       continue;
     }
@@ -53,14 +56,14 @@ export function stripJsonc(text: string): string | JsonParseError {
     if (ch === ",") {
       pendingCommaAt = "[{,".includes(lastToken) ? -1 : out.length;
     } else if ((ch === "}" || ch === "]") && pendingCommaAt !== -1) {
-      out = `${out.slice(0, pendingCommaAt)} ${out.slice(pendingCommaAt + 1)}`;
+      out[pendingCommaAt] = " ";
       pendingCommaAt = -1;
     } else if (!/\s/.test(ch)) {
       pendingCommaAt = -1;
     }
     if (!/\s/.test(ch)) lastToken = ch;
-    out += ch;
+    out.push(ch);
     i++;
   }
-  return out;
+  return out.join("");
 }

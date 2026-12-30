@@ -1,6 +1,7 @@
 import type { StandardSchemaV1 } from "@standard-schema/spec";
 import { JsonParseError } from "./Error/JsonParseError";
 import { ValidationError } from "./Error/ValidationError";
+import { notStringError } from "./input";
 import { stripJsonc } from "./jsonc";
 
 type Validated<S extends StandardSchemaV1> = Promise<
@@ -8,6 +9,8 @@ type Validated<S extends StandardSchemaV1> = Promise<
 >;
 
 function parseOrError(text: string, line?: number): unknown {
+  // JSON.parse would coerce a non-string (`JSON.parse(1)` is 1), hiding the caller's bug.
+  if (typeof text !== "string") return notStringError();
   try {
     return JSON.parse(text);
   } catch (cause) {
@@ -77,6 +80,8 @@ export function parseJsonl<S extends StandardSchemaV1>(
   schema: S,
 ): Promise<StandardSchemaV1.InferOutput<S>[] | JsonParseError | ValidationError>;
 export function parseJsonl(text: string, schema?: StandardSchemaV1): unknown {
+  if (typeof text !== "string")
+    return schema ? Promise.resolve(notStringError()) : notStringError();
   const values: unknown[] = [];
   const lines = text.split("\n");
   for (const [index, line] of lines.entries()) {
