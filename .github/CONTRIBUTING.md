@@ -82,19 +82,22 @@ chore(deps): bump tsdown to 0.24.0
 
 ## Project layout
 
-| Path                  | Purpose                                                     |
-| --------------------- | ----------------------------------------------------------- |
-| `packages/doublestd/` | Umbrella package that re-exports every package as a subpath |
-| `packages/fetch/`     | `@doublestd/fetch`                                          |
-| `packages/json/`      | `@doublestd/json`                                           |
-| `assets/`             | Logo (dark and light)                                       |
-| `.changeset/`         | Pending changesets and the Changesets config                |
-| `.github/`            | CI, release workflow and Dependabot                         |
+| Path                    | Purpose                                                     |
+| ----------------------- | ----------------------------------------------------------- |
+| `packages/doublestd/`   | Umbrella package that re-exports every package as a subpath |
+| `packages/fetch/`       | `@doublestd/fetch`                                          |
+| `packages/json/`        | `@doublestd/json`                                           |
+| `tsconfig.base.json`    | Compiler options every package extends                      |
+| `tsdown.config.base.ts` | Build options every package extends                         |
+| `assets/`               | Logo (dark and light)                                       |
+| `.changeset/`           | Pending changesets and the Changesets config                |
+| `.github/`              | CI, release workflow and Dependabot                         |
 
 ## Adding a package
 
-1. Create `packages/<name>/` with a `package.json` named `@doublestd/<name>`, a `tsconfig.json`,
-   a `tsdown.config.ts` (copy `packages/fetch/tsdown.config.ts`) and `src/index.ts`. Copy the `exports`, `files`, `repository` and `scripts` fields from
+1. Create `packages/<name>/` with a `package.json` named `@doublestd/<name>`, `src/index.ts`, a
+   copy of the root `LICENSE`, and a `tsconfig.json` and `tsdown.config.ts` copied from
+   `packages/fetch/` (they extend `tsconfig.base.json` and `tsdown.config.base.ts` at the root). Copy the `exports`, `files`, `repository` and `scripts` fields from
    `packages/fetch/package.json`, and change `repository.directory`.
 2. Re-export it from `doublestd`: add `src/<name>.ts` with `export * from "@doublestd/<name>";`,
    a `./<name>` entry in `exports`, and the package in

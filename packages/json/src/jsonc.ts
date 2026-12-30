@@ -3,7 +3,7 @@ import { notStringError } from "./input";
 
 /**
  * Turns JSONC into plain JSON by removing `//` and `/* *\/` comments and
- * trailing commas. Comments become spaces, so `JSON.parse` error positions
+ * trailing commas. Comments and a leading BOM become spaces, so `JSON.parse` error positions
  * still point at the original text.
  *
  * Returns a {@link JsonParseError} for an unterminated block comment. Anything
@@ -18,7 +18,12 @@ export function stripJsonc(text: string): string | JsonParseError {
   const out: string[] = [];
   let pendingCommaAt = -1;
   let lastToken = "";
+  // A leading BOM becomes a space, which keeps the length and lets JSON.parse accept it.
   let i = 0;
+  if (text.startsWith("\uFEFF")) {
+    out.push(" ");
+    i = 1;
+  }
   while (i < text.length) {
     const ch = text[i]!;
     const next = text[i + 1];

@@ -215,6 +215,9 @@ importers:
       skills:
         specifier: ^1.13.1
         version: 1.13.1
+      tsdown:
+        specifier: 'catalog:'
+        version: 0.23.13(typescript@7.1.2)
       turbo:
         specifier: ^2.11.18
         version: 2.11.18

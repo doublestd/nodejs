@@ -102,6 +102,8 @@ pnpm build
 packages/doublestd/   Umbrella package: re-exports every package as a subpath
 packages/fetch/       @doublestd/fetch
 packages/json/        @doublestd/json
+tsconfig.base.json    Compiler options every package extends
+tsdown.config.base.ts Build options every package extends
 assets/               Logo (dark and light)
 .changeset/           Pending changesets and config
 .github/              CI, release workflow and Dependabot
@@ -109,8 +111,8 @@ assets/               Logo (dark and light)
 
 ### Adding a package
 
-1. Create `packages/<name>/` with its own `package.json`, `tsconfig.json`, `tsdown.config.ts` and
-   `src/index.ts`.
+1. Create `packages/<name>/` with its own `package.json`, `src/index.ts`, a copy of `LICENSE`, and
+   a `tsconfig.json` and `tsdown.config.ts` that extend the root base files.
 2. Re-export it from `doublestd`: add `src/<name>.ts` and a `./<name>` entry in `exports`.
 3. Add it to the tables in this README and in `packages/doublestd/README.md`.
 

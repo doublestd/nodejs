@@ -1,8 +1,4 @@
 import { defineConfig } from "tsdown";
+import { baseConfig } from "../../tsdown.config.base.ts";
 
-export default defineConfig({
-  entry: "src/index.ts",
-  format: ["esm", "cjs"],
-  platform: "node",
-  dts: true,
-});
+export default defineConfig({ ...baseConfig, entry: "src/index.ts" });

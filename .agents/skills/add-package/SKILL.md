@@ -22,7 +22,10 @@ Ask for the package name (`<name>`, lowercase, used as `@doublestd/<name>` and
     `publishConfig` as they are.
     Dependencies stay `"catalog:"`; a new one goes into the `catalog` in `pnpm-workspace.yaml`
     first.
-- `tsconfig.json` and `tsdown.config.ts`: copy them from `packages/fetch/`.
+- `tsconfig.json` and `tsdown.config.ts`: copy them from `packages/fetch/`. They extend the root
+  `tsconfig.base.json` and `tsdown.config.base.ts`; drop `"types": ["node"]` if neither the code nor
+  its tests use Node APIs. Put options every package needs in the base files instead.
+- `LICENSE`: copy the root `LICENSE`.
 - `src/index.ts`: the public exports.
 - `src/*.test.ts`: tests next to the code. No network: mock `fetch` and DNS.
 - `README.md`: in English, following `packages/fetch/README.md` (what it is, install, usage,

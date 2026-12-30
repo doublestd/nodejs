@@ -61,12 +61,18 @@ symlinks into `.claude/skills/`; replace them with relative ones (`../../.agents
 
 ## Packages
 
-- Each package builds with `tsdown`, configured in its `tsdown.config.ts` (ESM + CJS, `.d.ts`),
-  into `dist/index.{mjs,cjs,d.mts,d.cts}`. Keep build options there, not as CLI flags in
-  `scripts`. The `exports` map in `package.json` must point at those exact files. Never edit
+- Shared settings live at the root: `tsconfig.base.json` (compiler options) and
+  `tsdown.config.base.ts` (ESM + CJS, `.d.ts`, `platform: "node"`). A package's `tsconfig.json`
+  and `tsdown.config.ts` extend them and add only what differs (`include`, `types`, `entry`).
+  Change an option for every package in the base file, not in each package. Turbo lists both
+  base files in `globalDependencies`, so editing them invalidates the cache.
+- Each package builds with `tsdown` into `dist/index.{mjs,cjs,d.mts,d.cts}`. Keep build options in
+  the config files, not as CLI flags in `scripts`. The `exports` map in `package.json` must point at those exact files. Never edit
   `dist/`.
 - `doublestd`'s `tsdown.config.ts` builds every `src/*.ts` as its own entry, so a new subpath needs
   no build change.
+- Each package ships its own copy of the root `LICENSE`, since npm only packs files in the package
+  directory. Keep the copies identical to the root file.
 - `doublestd`'s typecheck and build read `@doublestd/*` from their built `dist`. Turbo builds
   dependencies first (`dependsOn: ["^build"]`); running `tsc` in `packages/doublestd` alone
   before a build fails.

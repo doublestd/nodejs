@@ -117,7 +117,9 @@ describe("invalid input", () => {
     "+1",
     '"\t"',
     '"\\x41"',
-    "﻿{}",
+    "\uFEFF",
+    "{}\uFEFF",
+    "\uFEFF\uFEFF{}",
   ];
 
   it.each(notJson)("parseJson rejects %j", (text) => {
@@ -158,6 +160,20 @@ describe("invalid input", () => {
     parseJsonl(text);
     await parseJson(text, z.any());
     expect(({} as Record<string, unknown>).polluted).toBeUndefined();
+  });
+});
+
+describe("BOM", () => {
+  it("ignores a leading BOM", async () => {
+    expect(parseJson('\uFEFF{"a":1}')).toEqual({ a: 1 });
+    expect(parseJsonc('\uFEFF// c\n{"a":1,}')).toEqual({ a: 1 });
+    expect(parseJsonl("\uFEFF1\n2")).toEqual([1, 2]);
+    expect(await parseJson('\uFEFF{"name":"a"}', User)).toEqual({ name: "a" });
+  });
+
+  it("rejects a BOM anywhere else", () => {
+    expect((parseJsonl("1\n\uFEFF2") as JsonParseError).line).toBe(2);
+    expect(parseJsonc('{"a": \uFEFF1}')).toBeInstanceOf(JsonParseError);
   });
 });
 

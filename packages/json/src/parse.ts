@@ -1,7 +1,7 @@
 import type { StandardSchemaV1 } from "@standard-schema/spec";
 import { JsonParseError } from "./Error/JsonParseError";
 import { ValidationError } from "./Error/ValidationError";
-import { notStringError } from "./input";
+import { readInput } from "./input";
 import { stripJsonc } from "./jsonc";
 
 type Validated<S extends StandardSchemaV1> = Promise<
@@ -9,8 +9,6 @@ type Validated<S extends StandardSchemaV1> = Promise<
 >;
 
 function parseOrError(text: string, line?: number): unknown {
-  // JSON.parse would coerce a non-string (`JSON.parse(1)` is 1), hiding the caller's bug.
-  if (typeof text !== "string") return notStringError();
   try {
     return JSON.parse(text);
   } catch (cause) {
@@ -26,7 +24,7 @@ async function validate(schema: StandardSchemaV1, value: unknown) {
 
 /**
  * Parses JSON like `JSON.parse`, but returns a {@link JsonParseError} instead of
- * throwing. The result is `unknown` by default; pass a type argument such as
+ * throwing, and ignores a leading BOM. The result is `unknown` by default; pass a type argument such as
  * `parseJson<any>(text)` to get `JSON.parse`'s unchecked typing. With a Standard
  * Schema it resolves to the schema's output, or a {@link ValidationError}.
  *
@@ -43,7 +41,8 @@ async function validate(schema: StandardSchemaV1, value: unknown) {
 export function parseJson<T = unknown>(text: string): T | JsonParseError;
 export function parseJson<S extends StandardSchemaV1>(text: string, schema: S): Validated<S>;
 export function parseJson(text: string, schema?: StandardSchemaV1): unknown {
-  const value = parseOrError(text);
+  const input = readInput(text);
+  const value = input instanceof JsonParseError ? input : parseOrError(input);
   return schema ? validate(schema, value) : value;
 }
 
@@ -80,10 +79,10 @@ export function parseJsonl<S extends StandardSchemaV1>(
   schema: S,
 ): Promise<StandardSchemaV1.InferOutput<S>[] | JsonParseError | ValidationError>;
 export function parseJsonl(text: string, schema?: StandardSchemaV1): unknown {
-  if (typeof text !== "string")
-    return schema ? Promise.resolve(notStringError()) : notStringError();
+  const input = readInput(text);
+  if (input instanceof JsonParseError) return schema ? Promise.resolve(input) : input;
   const values: unknown[] = [];
-  const lines = text.split("\n");
+  const lines = input.split("\n");
   for (const [index, line] of lines.entries()) {
     if (line.trim() === "") continue;
     const value = parseOrError(line, index + 1);
