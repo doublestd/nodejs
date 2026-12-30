@@ -3,6 +3,10 @@
   "version": "0.0.0",
   "description": "The features you would expect Node.js to have, but it does not, in one install.",
   "keywords": [
+    "dotenv",
+    "env",
+    "error",
+    "errors-as-values",
     "fetch",
     "json",
     "jsonc",
@@ -28,6 +32,26 @@
   "type": "module",
   "sideEffects": false,
   "exports": {
+    "./env": {
+      "import": {
+        "types": "./dist/env.d.mts",
+        "default": "./dist/env.mjs"
+      },
+      "require": {
+        "types": "./dist/env.d.cts",
+        "default": "./dist/env.cjs"
+      }
+    },
+    "./error": {
+      "import": {
+        "types": "./dist/error.d.mts",
+        "default": "./dist/error.mjs"
+      },
+      "require": {
+        "types": "./dist/error.d.cts",
+        "default": "./dist/error.cjs"
+      }
+    },
     "./fetch": {
       "import": {
         "types": "./dist/fetch.d.mts",
@@ -59,6 +83,8 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@doublestd/env": "workspace:*",
+    "@doublestd/error": "workspace:*",
     "@doublestd/fetch": "workspace:*",
     "@doublestd/json": "workspace:*"
   },

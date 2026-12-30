@@ -21,10 +21,12 @@ This is the same as importing from `@doublestd/fetch`.
 
 ## Subpaths
 
-| Subpath           | Package                                                                            | Description                                                                                                    |
-| ----------------- | ---------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
-| `doublestd/fetch` | [`@doublestd/fetch`](https://github.com/doublestd/nodejs/tree/main/packages/fetch) | `fetch` that's safe to call with untrusted URLs: SSRF guard, redirect checks, size limits and JSON validation. |
-| `doublestd/json`  | [`@doublestd/json`](https://github.com/doublestd/nodejs/tree/main/packages/json)   | JSON, JSONC and JSONL parsers that return errors as values, with optional Standard Schema validation.          |
+| Subpath           | Package                                                                            | Description                                                                                                                                   |
+| ----------------- | ---------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| `doublestd/fetch` | [`@doublestd/fetch`](https://github.com/doublestd/nodejs/tree/main/packages/fetch) | `fetch` that's safe to call with untrusted URLs: SSRF guard, redirect checks, size limits and JSON validation.                                |
+| `doublestd/env`   | [`@doublestd/env`](https://github.com/doublestd/nodejs/tree/main/packages/env)     | Validate process.env with any Standard Schema library and get typed config back, with errors as values.                                       |
+| `doublestd/error` | [`@doublestd/error`](https://github.com/doublestd/nodejs/tree/main/packages/error) | Turn thrown values into returned errors: attempt() for sync and async code, and toError() for unknown catch values.                           |
+| `doublestd/json`  | [`@doublestd/json`](https://github.com/doublestd/nodejs/tree/main/packages/json)   | JSON, JSONC and JSONL parsers, file readers and a JSONL stream reader that return errors as values, with optional Standard Schema validation. |
 
 There is no root export: `import ... from "doublestd"` doesn't work. Import from a subpath.
 
