@@ -1,16 +1,18 @@
 version: 2
 updates:
-  - package-ecosystem: npm
-    directory: /
-    schedule:
-      interval: weekly
-    groups:
-      dependencies:
-        patterns: ["*"]
   - package-ecosystem: github-actions
     directory: /
+    cooldown:
+      default-days: 7
     schedule:
       interval: weekly
-    groups:
-      actions:
-        patterns: ["*"]
+
+  - package-ecosystem: npm
+    directory: /
+    allow:
+      - dependency-type: development
+    cooldown:
+      default-days: 7
+    schedule:
+      interval: weekly
+    versioning-strategy: increase
