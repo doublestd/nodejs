@@ -2,6 +2,21 @@
   "name": "doublestd",
   "version": "0.0.0",
   "description": "The features you would expect Node.js to have, but it does not, in one install.",
+  "keywords": [
+    "fetch",
+    "json",
+    "jsonc",
+    "jsonl",
+    "nodejs",
+    "ssrf",
+    "standard-library",
+    "stdlib"
+  ],
+  "homepage": "https://github.com/doublestd/nodejs/tree/main/packages/doublestd#readme",
+  "bugs": {
+    "url": "https://github.com/doublestd/nodejs/issues"
+  },
+  "license": "MIT",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/doublestd/nodejs.git",
@@ -11,6 +26,7 @@
     "dist"
   ],
   "type": "module",
+  "sideEffects": false,
   "exports": {
     "./fetch": {
       "import": {

@@ -14,9 +14,12 @@ Ask for the package name (`<name>`, lowercase, used as `@doublestd/<name>` and
 - `package.json`: copy `packages/fetch/package.json`, then
   - set `name` to `@doublestd/<name>` and `version` to `0.0.0`,
   - set `repository.directory` to `packages/<name>`,
+  - set `homepage` to `.../tree/main/packages/<name>#readme` and `keywords` for the package,
+  - keep `sideEffects: false` only if no module runs code on import,
   - drop `dependencies` and the devDependencies the new package doesn't use (keep `tsdown`,
     `vitest` if it has tests, `@types/node` if it uses Node APIs).
-    Keep `type`, `files`, `exports`, `scripts`, `engines` and `publishConfig` as they are.
+    Keep `type`, `files`, `exports`, `scripts`, `engines`, `license`, `bugs` and
+    `publishConfig` as they are.
     Dependencies stay `"catalog:"`; a new one goes into the `catalog` in `pnpm-workspace.yaml`
     first.
 - `tsconfig.json`: copy `packages/fetch/tsconfig.json`.

@@ -2,6 +2,20 @@
   "name": "@doublestd/json",
   "version": "0.0.0",
   "description": "JSON, JSONC and JSONL parsers that return errors as values, with optional Standard Schema validation.",
+  "keywords": [
+    "json",
+    "json-lines",
+    "jsonc",
+    "jsonl",
+    "parser",
+    "standard-schema",
+    "validation"
+  ],
+  "homepage": "https://github.com/doublestd/nodejs/tree/main/packages/json#readme",
+  "bugs": {
+    "url": "https://github.com/doublestd/nodejs/issues"
+  },
+  "license": "MIT",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/doublestd/nodejs.git",
@@ -11,6 +25,7 @@
     "dist"
   ],
   "type": "module",
+  "sideEffects": false,
   "main": "./dist/index.cjs",
   "module": "./dist/index.mjs",
   "types": "./dist/index.d.cts",

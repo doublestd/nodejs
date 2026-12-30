@@ -2,6 +2,20 @@
   "name": "@doublestd/fetch",
   "version": "0.0.0",
   "description": "A fetch that is safe to call with untrusted URLs: SSRF guard, redirect checks, size limits and JSON validation.",
+  "keywords": [
+    "dns",
+    "fetch",
+    "redirect",
+    "security",
+    "ssrf",
+    "standard-schema",
+    "url"
+  ],
+  "homepage": "https://github.com/doublestd/nodejs/tree/main/packages/fetch#readme",
+  "bugs": {
+    "url": "https://github.com/doublestd/nodejs/issues"
+  },
+  "license": "MIT",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/doublestd/nodejs.git",
@@ -11,6 +25,7 @@
     "dist"
   ],
   "type": "module",
+  "sideEffects": false,
   "main": "./dist/index.cjs",
   "module": "./dist/index.mjs",
   "types": "./dist/index.d.cts",
