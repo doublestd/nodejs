@@ -1,6 +1,9 @@
 # AGENTS.md
 
-doublestd is a pnpm + Turborepo monorepo of small, safe TypeScript libraries published to npm.
+doublestd adds the features you'd expect Node.js to have, but it doesn't (`safeFetch` is the
+model: `fetch` made safe for untrusted URLs). It is a pnpm + Turborepo monorepo of small, typed
+packages published to npm. A new package should fit that: something that feels like it belongs in
+the standard library, with standard types in and out.
 `packages/doublestd` is an umbrella package that re-exports every other package as a subpath
 (`doublestd/fetch` → `@doublestd/fetch`).
 

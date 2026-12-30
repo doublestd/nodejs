@@ -1,6 +1,7 @@
 {
   "name": "@doublestd/fetch",
   "version": "0.0.0",
+  "description": "A fetch that is safe to call with untrusted URLs: SSRF guard, redirect checks, size limits and JSON validation.",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/doublestd/nodejs.git",

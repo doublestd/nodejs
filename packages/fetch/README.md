@@ -1,6 +1,8 @@
 # @doublestd/fetch
 
-An SSRF-safe `fetch` wrapper. Use it when the URL comes from users or other untrusted input.
+Node.js has `fetch`, but no `fetch` that's safe to call with a URL from a user or another
+untrusted source. Point plain `fetch` at one and it will happily request your cloud metadata
+endpoint or an internal service. `safeFetch` is that missing `fetch`:
 
 - Resolves DNS first, rejects private/local addresses, and connects to the resolved IP, so DNS rebinding can't swap the target.
 - Follows redirects manually and checks every hop. Drops `Authorization` and `Cookie` on cross-origin redirects.

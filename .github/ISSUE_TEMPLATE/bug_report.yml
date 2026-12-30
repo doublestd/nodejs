@@ -1,0 +1,59 @@
+name: Bug report
+description: Something in a doublestd package doesn't work as documented.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! **Security issues go to a [private security advisory](https://github.com/doublestd/nodejs/security/advisories/new), not here.** A way around `safeFetch`'s SSRF guard counts.
+
+  - type: dropdown
+    id: package
+    attributes:
+      label: Package
+      options:
+        - "@doublestd/fetch"
+        - doublestd
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: Package version
+      placeholder: "0.1.0"
+    validations:
+      required: true
+
+  - type: input
+    id: runtime
+    attributes:
+      label: Runtime and version
+      description: Node.js or Bun, and the output of `node -v` or `bun -v`.
+      placeholder: "Node.js 24.12.0"
+    validations:
+      required: true
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: Include the error or the wrong result.
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction
+      description: The smallest code that shows the problem.
+      render: ts
+    validations:
+      required: true

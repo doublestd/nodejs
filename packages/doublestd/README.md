@@ -1,6 +1,7 @@
 # doublestd
 
-Every doublestd package in one install. Each package is available as a subpath.
+The features you'd expect Node.js to have, but it doesn't, in one install. Each package is
+available as a subpath.
 
 ## Install
 
@@ -20,9 +21,9 @@ This is the same as importing from `@doublestd/fetch`.
 
 ## Subpaths
 
-| Subpath           | Package                                                                            | Description                                                                           |
-| ----------------- | ---------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
-| `doublestd/fetch` | [`@doublestd/fetch`](https://github.com/doublestd/nodejs/tree/main/packages/fetch) | SSRF-safe `fetch` wrapper with optional Standard Schema validation of JSON responses. |
+| Subpath           | Package                                                                            | Description                                                                                                    |
+| ----------------- | ---------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| `doublestd/fetch` | [`@doublestd/fetch`](https://github.com/doublestd/nodejs/tree/main/packages/fetch) | `fetch` that's safe to call with untrusted URLs: SSRF guard, redirect checks, size limits and JSON validation. |
 
 There is no root export: `import ... from "doublestd"` doesn't work. Import from a subpath.
 

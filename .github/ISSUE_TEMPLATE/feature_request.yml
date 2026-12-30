@@ -1,0 +1,49 @@
+name: Missing feature
+description: Something you'd expect Node.js to have, but it doesn't.
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        doublestd adds what feels like it should already be in Node.js. `safeFetch` is the model: Node.js has `fetch`, but not one that's safe for untrusted URLs. Tell us about the next gap.
+
+  - type: textarea
+    id: gap
+    attributes:
+      label: What's missing from Node.js
+      description: What do you expect to be built in, and what does Node.js give you instead?
+      placeholder: Node.js has `fetch`, but nothing stops it from requesting internal addresses…
+    validations:
+      required: true
+
+  - type: textarea
+    id: use-case
+    attributes:
+      label: Use case
+      description: Where did you need it? What do you do today instead?
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Existing packages
+      description: Packages on npm that already do this, if any, and why they aren't enough.
+
+  - type: textarea
+    id: api
+    attributes:
+      label: API sketch
+      description: How you'd like to call it. Standard types in and out are a plus.
+      render: ts
+
+  - type: dropdown
+    id: package
+    attributes:
+      label: Where it fits
+      options:
+        - An existing package
+        - A new package
+        - Not sure
+    validations:
+      required: true

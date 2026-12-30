@@ -7,9 +7,11 @@
 
 # doublestd
 
-**Small, safe building blocks for TypeScript.**
+**The features you'd expect Node.js to have, but it doesn't.**
 
-A monorepo of focused libraries. Install the one you need, or all of them through `doublestd`.
+Node.js ships `fetch`, but not a `fetch` you can safely point at a URL a user typed.
+doublestd fills gaps like that with small, typed packages that feel like part of the standard
+library. Install the one you need, or all of them through `doublestd`.
 
 [![CI](https://github.com/doublestd/nodejs/actions/workflows/ci.yml/badge.svg)](https://github.com/doublestd/nodejs/actions/workflows/ci.yml)
 [![npm](https://img.shields.io/npm/v/doublestd?logo=npm&color=4F7CFF)](https://www.npmjs.com/package/doublestd)
@@ -17,6 +19,7 @@ A monorepo of focused libraries. Install the one you need, or all of them throug
 ![ESM & CJS](https://img.shields.io/badge/ESM%20%26%20CJS-supported-101828)
 [![License: MIT](https://img.shields.io/badge/License-MIT-101828)](LICENSE)
 
+[Why](#-why-doublestd) ·
 [Packages](#-packages) ·
 [Quick start](#-quick-start) ·
 [Development](#-development) ·
@@ -27,12 +30,32 @@ A monorepo of focused libraries. Install the one you need, or all of them throug
 
 ---
 
+## 💡 Why doublestd
+
+Some things look like they should be one built-in call away, and aren't. You end up copying the
+same fragile helper between projects, or skipping the hard part.
+
+| You'd expect Node.js to have             | What it actually gives you                        | doublestd                        |
+| ---------------------------------------- | ------------------------------------------------- | -------------------------------- |
+| A `fetch` that's safe for untrusted URLs | `fetch`, which happily requests `169.254.169.254` | `safeFetch` in `doublestd/fetch` |
+
+Every package follows the same rules:
+
+- **Feels built in.** Standard types in and out (`RequestInit`, `Response`), no new concepts to
+  learn.
+- **Safe by default.** The secure behaviour is the default one, not an option you have to know
+  about.
+- **Errors as values.** Expected failures are returned, typed, instead of thrown.
+- **Small.** Few or no runtime dependencies, ESM and CommonJS, full type definitions.
+
+Missing something Node.js should have? [Suggest it](https://github.com/doublestd/nodejs/issues/new?template=feature_request.yml).
+
 ## 📦 Packages
 
-| Package                              | npm                                                                                                                  | Description                                                                           |
-| ------------------------------------ | -------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
-| [`doublestd`](packages/doublestd)    | [![npm](https://img.shields.io/npm/v/doublestd?color=4F7CFF)](https://www.npmjs.com/package/doublestd)               | Every doublestd package in one install, e.g. `doublestd/fetch`.                       |
-| [`@doublestd/fetch`](packages/fetch) | [![npm](https://img.shields.io/npm/v/@doublestd/fetch?color=4F7CFF)](https://www.npmjs.com/package/@doublestd/fetch) | SSRF-safe `fetch` wrapper with optional Standard Schema validation of JSON responses. |
+| Package                              | npm                                                                                                                  | Description                                                                                                    |
+| ------------------------------------ | -------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| [`doublestd`](packages/doublestd)    | [![npm](https://img.shields.io/npm/v/doublestd?color=4F7CFF)](https://www.npmjs.com/package/doublestd)               | Every doublestd package in one install, e.g. `doublestd/fetch`.                                                |
+| [`@doublestd/fetch`](packages/fetch) | [![npm](https://img.shields.io/npm/v/@doublestd/fetch?color=4F7CFF)](https://www.npmjs.com/package/@doublestd/fetch) | `fetch` that's safe to call with untrusted URLs: SSRF guard, redirect checks, size limits and JSON validation. |
 
 ## 🚀 Quick start
 

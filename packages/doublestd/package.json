@@ -1,6 +1,7 @@
 {
   "name": "doublestd",
   "version": "0.0.0",
+  "description": "The features you would expect Node.js to have, but it does not, in one install.",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/doublestd/nodejs.git",

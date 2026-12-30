@@ -9,7 +9,9 @@ request, and how to add a new package.
 - **Security issues are not public issues.** Report them privately through
   [GitHub security advisories](https://github.com/doublestd/nodejs/security/advisories/new).
 - For anything bigger than a bug fix, such as a new package or an API change, open an issue first
-  so we can agree on the approach before you spend time on it.
+  so we can agree on the approach before you spend time on it. New ideas go in a
+  [Missing feature](https://github.com/doublestd/nodejs/issues/new?template=feature_request.yml)
+  issue: doublestd adds what you'd expect Node.js to have, but it doesn't.
 
 ## Getting started
 
