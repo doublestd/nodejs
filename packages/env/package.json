@@ -1,6 +1,6 @@
 {
   "name": "@doublestd/env",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Validate process.env with any Standard Schema library and get typed config back, with errors as values.",
   "keywords": [
     "config",

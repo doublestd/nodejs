@@ -1,6 +1,6 @@
 {
   "name": "@doublestd/fetch",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "A fetch that is safe to call with untrusted URLs: SSRF guard, redirect checks, size limits and JSON validation.",
   "keywords": [
     "dns",
