@@ -2,7 +2,8 @@ name: Release
 
 on:
   push:
-    branches: [main]
+    branches:
+      - main
 
 concurrency: ${{ github.workflow }}-${{ github.ref }}
 
@@ -10,25 +11,49 @@ permissions:
   contents: read
 
 jobs:
+  # While there are pending changesets, changesets/action opens or updates the
+  # "Version Packages" PR. Once that PR is merged, it runs `pnpm release`, which
+  # stages the new versions on npm. A maintainer then approves them on npmjs.com
+  # with 2FA before they go public.
   release:
+    name: Changesets
     runs-on: ubuntu-latest
     permissions:
-      contents: write # Used by changesets to push tags and the version commit
-      id-token: write # Used for npm trusted publishing (OIDC)
-      pull-requests: write # Used by changesets to open the Version Packages PR
+      # Push the version commit and git tags.
+      contents: write
+      # Open the "Version Packages" PR.
+      pull-requests: write
+      # npm trusted publishing (OIDC). No NPM_TOKEN secret exists.
+      id-token: write
+
     steps:
-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
-      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      # Tags are needed so `changeset git-tag` skips versions that are already tagged.
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-tags: true
+
+      # The pnpm version comes from `packageManager` in the root package.json.
+      - name: Setup pnpm
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
         with:
           cache: true
-          run_install: true
-      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+
+      - name: Setup Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
-      - run: pnpm build
-      # Opens a "Version Packages" PR while changesets are pending. Once it's merged,
-      # stages the new versions on npm; a maintainer approves them on npmjs.com with 2FA.
-      - uses: changesets/action@8e7ff653316c02f4d48119ea3c54515d9625d65a # v2.2.0
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build
+        run: pnpm build
+
+      # `pnpm release` = `pnpm stage publish -r` + `changeset git-tag`.
+      # Versions that are already on npm are skipped.
+      - name: Version PR or stage on npm
+        uses: changesets/action@8e7ff653316c02f4d48119ea3c54515d9625d65a # v2.2.0
         with:
-          publish-script: pnpm run release
           version-script: pnpm run version-packages
+          publish-script: pnpm run release

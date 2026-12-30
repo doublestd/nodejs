@@ -1,5 +1,8 @@
 version: 2
+
 updates:
+  # Only take versions that have been out for 7 days, so a compromised release
+  # has time to be caught and pulled before it reaches this repository.
   - package-ecosystem: github-actions
     directory: /
     cooldown:
@@ -7,6 +10,8 @@ updates:
     schedule:
       interval: weekly
 
+  # Dev dependencies only: bumping `dependencies` would change the ranges the
+  # published packages ask their users to install.
   - package-ecosystem: npm
     directory: /
     allow:
