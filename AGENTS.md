@@ -61,8 +61,12 @@ symlinks into `.claude/skills/`; replace them with relative ones (`../../.agents
 
 ## Packages
 
-- Each package builds with `tsdown --format esm,cjs` into `dist/index.{mjs,cjs,d.mts,d.cts}`. The
-  `exports` map in `package.json` must point at those exact files. Never edit `dist/`.
+- Each package builds with `tsdown`, configured in its `tsdown.config.ts` (ESM + CJS, `.d.ts`),
+  into `dist/index.{mjs,cjs,d.mts,d.cts}`. Keep build options there, not as CLI flags in
+  `scripts`. The `exports` map in `package.json` must point at those exact files. Never edit
+  `dist/`.
+- `doublestd`'s `tsdown.config.ts` builds every `src/*.ts` as its own entry, so a new subpath needs
+  no build change.
 - `doublestd`'s typecheck and build read `@doublestd/*` from their built `dist`. Turbo builds
   dependencies first (`dependsOn: ["^build"]`); running `tsc` in `packages/doublestd` alone
   before a build fails.

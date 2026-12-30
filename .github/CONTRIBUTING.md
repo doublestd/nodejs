@@ -93,11 +93,11 @@ chore(deps): bump tsdown to 0.24.0
 
 ## Adding a package
 
-1. Create `packages/<name>/` with a `package.json` named `@doublestd/<name>`, a `tsconfig.json`
-   and `src/index.ts`. Copy the `exports`, `files`, `repository` and `scripts` fields from
+1. Create `packages/<name>/` with a `package.json` named `@doublestd/<name>`, a `tsconfig.json`,
+   a `tsdown.config.ts` (copy `packages/fetch/tsdown.config.ts`) and `src/index.ts`. Copy the `exports`, `files`, `repository` and `scripts` fields from
    `packages/fetch/package.json`, and change `repository.directory`.
 2. Re-export it from `doublestd`: add `src/<name>.ts` with `export * from "@doublestd/<name>";`,
-   a `./<name>` entry in `exports`, the file in the build script, and the package in
+   a `./<name>` entry in `exports`, and the package in
    `dependencies` as `workspace:*`.
 3. Write a README for it, and add it to the tables in the root README and in
    `packages/doublestd/README.md`.

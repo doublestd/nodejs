@@ -46,9 +46,9 @@
     "registry": "https://registry.npmjs.org/"
   },
   "scripts": {
-    "build": "tsdown --format esm,cjs",
+    "build": "tsdown",
     "test": "vitest run",
-    "prepublishOnly": "tsdown --format esm,cjs",
+    "prepublishOnly": "tsdown",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

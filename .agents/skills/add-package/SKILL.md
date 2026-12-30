@@ -22,7 +22,7 @@ Ask for the package name (`<name>`, lowercase, used as `@doublestd/<name>` and
     `publishConfig` as they are.
     Dependencies stay `"catalog:"`; a new one goes into the `catalog` in `pnpm-workspace.yaml`
     first.
-- `tsconfig.json`: copy `packages/fetch/tsconfig.json`.
+- `tsconfig.json` and `tsdown.config.ts`: copy them from `packages/fetch/`.
 - `src/index.ts`: the public exports.
 - `src/*.test.ts`: tests next to the code. No network: mock `fetch` and DNS.
 - `README.md`: in English, following `packages/fetch/README.md` (what it is, install, usage,
@@ -38,8 +38,8 @@ In `packages/doublestd`:
 - `package.json`:
   - add `"@doublestd/<name>": "workspace:*"` to `dependencies`,
   - add a `./<name>` entry to `exports`, shaped like `./fetch` (`import` → `dist/<name>.mjs` and
-    `.d.mts`, `require` → `dist/<name>.cjs` and `.d.cts`),
-  - add `src/<name>.ts` to the `tsdown` entries in the `build` and `prepublishOnly` scripts.
+    `.d.mts`, `require` → `dist/<name>.cjs` and `.d.cts`).
+    Its `tsdown.config.ts` already builds every `src/*.ts`, so the build needs no change.
 - `README.md`: add a row to the Subpaths table.
 
 ## 3. Update the root docs

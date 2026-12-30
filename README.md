@@ -109,9 +109,9 @@ assets/               Logo (dark and light)
 
 ### Adding a package
 
-1. Create `packages/<name>/` with its own `package.json`, `tsconfig.json` and `src/index.ts`.
-2. Re-export it from `doublestd`: add `src/<name>.ts`, a `./<name>` entry in `exports` and the file
-   to the build script.
+1. Create `packages/<name>/` with its own `package.json`, `tsconfig.json`, `tsdown.config.ts` and
+   `src/index.ts`.
+2. Re-export it from `doublestd`: add `src/<name>.ts` and a `./<name>` entry in `exports`.
 3. Add it to the tables in this README and in `packages/doublestd/README.md`.
 
 ## 🚢 Releasing
