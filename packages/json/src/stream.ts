@@ -110,7 +110,8 @@ async function* iterate(
  * a schema a record that fails validation yields a {@link ValidationError}; both carry
  * `line`, and the stream goes on so you can skip bad lines or `break`.
  * Blank lines and a leading BOM are skipped. An error from the source itself is
- * thrown, as with any `for await`.
+ * thrown, as with any `for await`. With an async schema, the records of one source
+ * chunk are validated concurrently and yielded in order.
  *
  * @example
  * for await (const event of streamJsonl(process.stdin, schema)) {
@@ -160,9 +161,9 @@ export function streamJsonlFile(
 
 /**
  * {@link streamJsonl}, but yields arrays: every complete line of each chunk the source
- * delivers, parsed or as its error. Handing over one array per chunk instead of one
- * value per line is markedly faster for large inputs. Records with an async schema are
- * validated concurrently within a batch.
+ * delivers, parsed or as its error, in order. Handing over one array per chunk instead
+ * of one value per line is markedly faster for large inputs. The batch size follows the
+ * source's chunks and isn't fixed; a batch is never empty.
  *
  * @example
  * for await (const batch of streamJsonlBatches(process.stdin, schema)) {
