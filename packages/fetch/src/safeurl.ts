@@ -16,6 +16,10 @@ export type SafeUrl = Branded<string, "doublestdSafeUrl">;
  * value can't inject extra path segments, query parameters, or a different
  * host.
  *
+ * It doesn't check the scheme of the literal part: write an `http:` or `https:` URL.
+ * `safeFetch` refuses anything else, including the `data:` and `blob:` URLs that
+ * Node's own `fetch` accepts.
+ *
  * @example
  * const url = safeUrl`https://example.com/user/${userId}`;
  */

@@ -4,6 +4,7 @@ import { resolveHostnameToSafeIp } from "./dns";
 import { BodySizeError } from "./Error/BodySizeError";
 import { HeaderError } from "./Error/HeaderError";
 import { LocalAddressError } from "./Error/LocalAddressError";
+import { ProtocolError } from "./Error/ProtocolError";
 import { RedirectError } from "./Error/RedirectError";
 import { ValidationError } from "./Error/ValidationError";
 import { DEFAULT_MAX_REDIRECT } from "./redirect";
@@ -30,7 +31,12 @@ export type SafeFetchResult<S extends StandardSchemaV1> = {
   data: StandardSchemaV1.InferOutput<S>;
 };
 
-type SafeFetchError = LocalAddressError | HeaderError | RedirectError | BodySizeError;
+type SafeFetchError =
+  | ProtocolError
+  | LocalAddressError
+  | HeaderError
+  | RedirectError
+  | BodySizeError;
 
 type PinnedRequest = {
   url: string;
@@ -101,6 +107,8 @@ async function resolveToPinnedUrl(
  * @returns The final `Response` — its `.url` reflects the original
  * hostname, not the pinned IP — or `{ response, data }` when
  * `options.jsonValidateSchema` is set, or:
+ * - {@link ProtocolError} if `input` isn't an http(s) URL. Node's `fetch` also reads
+ *   `data:` and `blob:` URLs; `safeFetch` doesn't.
  * - {@link LocalAddressError} if any hop resolves to a private/local IP.
  * - {@link HeaderError} if a redirect response is missing its `Location`
  *   header, the header isn't a parseable URL, or the redirect target isn't
@@ -155,6 +163,11 @@ async function fetchFollowingRedirects(
   input: string,
   init: RequestInit,
 ): Promise<Response | SafeFetchError> {
+  // `safeUrl` doesn't check the scheme, and Node's fetch would read data: and blob: URLs.
+  if (!(await isHttpProtocol(input))) {
+    return new ProtocolError(`${URL.parse(input)?.protocol ?? input} is not allowed.`);
+  }
+
   let reqUrl = input;
   let currentInit = init;
   let redirectCount = 0;

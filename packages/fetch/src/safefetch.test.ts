@@ -18,11 +18,12 @@ import { resolveHostnameToSafeIp } from "./dns";
 import { BodySizeError } from "./Error/BodySizeError";
 import { HeaderError } from "./Error/HeaderError";
 import { LocalAddressError } from "./Error/LocalAddressError";
+import { ProtocolError } from "./Error/ProtocolError";
 import { RedirectError } from "./Error/RedirectError";
 import { ValidationError } from "./Error/ValidationError";
 import { DEFAULT_MAX_REDIRECT } from "./redirect";
 import { safeFetch } from "./safefetch";
-import type { SafeUrl } from "./safeurl";
+import { safeUrl, type SafeUrl } from "./safeurl";
 import { isValidSize } from "./size";
 
 const resolveHostnameToSafeIpMock = resolveHostnameToSafeIp as MockedFunction<
@@ -57,6 +58,45 @@ describe("safeFetch", () => {
   afterEach(() => {
     vi.unstubAllGlobals();
     vi.clearAllMocks();
+  });
+
+  // ── URL schemes ──────────────────────────────────────────────────────────
+
+  it.each([
+    "data:text/plain,hello",
+    "data:application/json;base64,eyJhIjoxfQ==",
+    "blob:nodedata:230ea072-fced-40f9-8e56-0800200c9a66",
+    "file:///etc/passwd",
+    "ftp://example.com/",
+    "javascript:alert(1)",
+  ])("returns ProtocolError for %s without resolving DNS or calling fetch", async (input) => {
+    const result = await safeFetch(url(input));
+    expect(result).toBeInstanceOf(ProtocolError);
+    expect(resolveHostnameToSafeIpMock).not.toHaveBeenCalled();
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it("refuses a data: URL built with the safeUrl template", async () => {
+    const result = await safeFetch(safeUrl`data:text/plain,${"hello"}`);
+    expect(result).toBeInstanceOf(ProtocolError);
+    expect((result as ProtocolError).message).toBe("data: is not allowed.");
+  });
+
+  it("refuses a real blob: URL from this process", async () => {
+    const blobUrl = URL.createObjectURL(new Blob(["secret"]));
+    try {
+      expect(await safeFetch(url(blobUrl))).toBeInstanceOf(ProtocolError);
+      expect(fetchMock).not.toHaveBeenCalled();
+    } finally {
+      URL.revokeObjectURL(blobUrl);
+    }
+  });
+
+  it("returns HeaderError for a redirect to a data: or blob: URL", async () => {
+    fetchMock.mockResolvedValueOnce(redirect("data:text/plain,forged"));
+    expect(await safeFetch(url("https://example.com/"))).toBeInstanceOf(HeaderError);
+    fetchMock.mockResolvedValueOnce(redirect("blob:nodedata:230ea072-fced-40f9-8e56-0800200c9a66"));
+    expect(await safeFetch(url("https://example.com/"))).toBeInstanceOf(HeaderError);
   });
 
   // ── SSRF protection ──────────────────────────────────────────────────────
