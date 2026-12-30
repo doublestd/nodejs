@@ -1,0 +1,61 @@
+{
+  "name": "@doublestd/error",
+  "version": "0.0.0",
+  "description": "Turn thrown values into returned errors: attempt() for sync and async code, and toError() for unknown catch values.",
+  "keywords": [
+    "attempt",
+    "error",
+    "errors-as-values",
+    "result",
+    "try-catch",
+    "unknown"
+  ],
+  "homepage": "https://github.com/doublestd/nodejs/tree/main/packages/error#readme",
+  "bugs": {
+    "url": "https://github.com/doublestd/nodejs/issues"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/doublestd/nodejs.git",
+    "directory": "packages/error"
+  },
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.cts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.mts",
+        "default": "./dist/index.mjs"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    }
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "test": "vitest run",
+    "prepublishOnly": "tsdown",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "tsdown": "catalog:",
+    "vitest": "catalog:"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}
