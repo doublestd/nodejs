@@ -16,9 +16,16 @@ agent tends to get wrong.
 ```sh
 pnpm fmt:check && pnpm lint && pnpm typecheck && pnpm build && pnpm test   # what CI runs
 pnpm fmt                                                                   # fix formatting
+pnpm bench                                                                 # benchmarks, not in CI
 ```
 
 Run them all before calling a change done (the `check` skill does this).
+
+Benchmarks live next to the code as `src/*.bench.ts` and use Vitest's `bench` test fixture
+(`test(name, async ({ bench }) => bench.compare(...))`). They import the package's built
+`dist/index.mjs`, not `src`, so they measure what users run; turbo builds first. Each group keeps a
+plain Node baseline (`JSON.parse`, `readline`) to compare against. Run `pnpm bench` before and
+after changing a hot path in `@doublestd/json` and report both numbers.
 
 ## Skills
 

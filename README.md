@@ -96,6 +96,7 @@ pnpm build
 | `pnpm build`     | Build every package (tsdown, ESM + CJS) |
 | `pnpm typecheck` | Typecheck every package                 |
 | `pnpm test`      | Unit tests (Vitest)                     |
+| `pnpm bench`     | Benchmarks (Vitest, not run in CI)      |
 | `pnpm lint`      | oxlint                                  |
 | `pnpm fmt`       | oxfmt (`fmt:check` to verify)           |
 | `pnpm changeset` | Record a change for the next release    |

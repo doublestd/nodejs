@@ -5,6 +5,7 @@
   "scripts": {
     "build": "turbo run build",
     "test": "turbo run test",
+    "bench": "turbo run bench",
     "typecheck": "turbo run typecheck",
     "lint": "oxlint",
     "fmt": "oxfmt",

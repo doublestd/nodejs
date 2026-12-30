@@ -48,6 +48,7 @@
     "registry": "https://registry.npmjs.org/"
   },
   "scripts": {
+    "bench": "vitest bench --run --reporter=verbose",
     "build": "tsdown",
     "test": "vitest run",
     "prepublishOnly": "tsdown",
