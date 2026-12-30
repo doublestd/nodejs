@@ -35,9 +35,10 @@ library. Install the one you need, or all of them through `doublestd`.
 Some things look like they should be one built-in call away, and aren't. You end up copying the
 same fragile helper between projects, or skipping the hard part.
 
-| You'd expect Node.js to have             | What it actually gives you                        | doublestd                        |
-| ---------------------------------------- | ------------------------------------------------- | -------------------------------- |
-| A `fetch` that's safe for untrusted URLs | `fetch`, which happily requests `169.254.169.254` | `safeFetch` in `doublestd/fetch` |
+| You'd expect Node.js to have             | What it actually gives you                                      | doublestd                                         |
+| ---------------------------------------- | --------------------------------------------------------------- | ------------------------------------------------- |
+| A `fetch` that's safe for untrusted URLs | `fetch`, which happily requests `169.254.169.254`               | `safeFetch` in `doublestd/fetch`                  |
+| A parser for JSONC and JSONL             | `JSON.parse`, which throws on comments and reads only one value | `parseJsonc` and `parseJsonl` in `doublestd/json` |
 
 Every package follows the same rules:
 
@@ -56,6 +57,7 @@ Missing something Node.js should have? [Suggest it](https://github.com/doublestd
 | ------------------------------------ | -------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
 | [`doublestd`](packages/doublestd)    | [![npm](https://img.shields.io/npm/v/doublestd?color=4F7CFF)](https://www.npmjs.com/package/doublestd)               | Every doublestd package in one install, e.g. `doublestd/fetch`.                                                |
 | [`@doublestd/fetch`](packages/fetch) | [![npm](https://img.shields.io/npm/v/@doublestd/fetch?color=4F7CFF)](https://www.npmjs.com/package/@doublestd/fetch) | `fetch` that's safe to call with untrusted URLs: SSRF guard, redirect checks, size limits and JSON validation. |
+| [`@doublestd/json`](packages/json)   | [![npm](https://img.shields.io/npm/v/@doublestd/json?color=4F7CFF)](https://www.npmjs.com/package/@doublestd/json)   | JSON, JSONC and JSONL parsers that return errors as values, with optional Standard Schema validation.          |
 
 ## 🚀 Quick start
 
@@ -99,6 +101,7 @@ pnpm build
 ```text
 packages/doublestd/   Umbrella package: re-exports every package as a subpath
 packages/fetch/       @doublestd/fetch
+packages/json/        @doublestd/json
 assets/               Logo (dark and light)
 .changeset/           Pending changesets and config
 .github/              CI, release workflow and Dependabot

@@ -86,6 +86,7 @@ chore(deps): bump tsdown to 0.24.0
 | --------------------- | ----------------------------------------------------------- |
 | `packages/doublestd/` | Umbrella package that re-exports every package as a subpath |
 | `packages/fetch/`     | `@doublestd/fetch`                                          |
+| `packages/json/`      | `@doublestd/json`                                           |
 | `assets/`             | Logo (dark and light)                                       |
 | `.changeset/`         | Pending changesets and the Changesets config                |
 | `.github/`            | CI, release workflow and Dependabot                         |

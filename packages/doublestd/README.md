@@ -24,6 +24,7 @@ This is the same as importing from `@doublestd/fetch`.
 | Subpath           | Package                                                                            | Description                                                                                                    |
 | ----------------- | ---------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
 | `doublestd/fetch` | [`@doublestd/fetch`](https://github.com/doublestd/nodejs/tree/main/packages/fetch) | `fetch` that's safe to call with untrusted URLs: SSRF guard, redirect checks, size limits and JSON validation. |
+| `doublestd/json`  | [`@doublestd/json`](https://github.com/doublestd/nodejs/tree/main/packages/json)   | JSON, JSONC and JSONL parsers that return errors as values, with optional Standard Schema validation.          |
 
 There is no root export: `import ... from "doublestd"` doesn't work. Import from a subpath.
 

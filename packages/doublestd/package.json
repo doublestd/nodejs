@@ -21,15 +21,26 @@
         "types": "./dist/fetch.d.cts",
         "default": "./dist/fetch.cjs"
       }
+    },
+    "./json": {
+      "import": {
+        "types": "./dist/json.d.mts",
+        "default": "./dist/json.mjs"
+      },
+      "require": {
+        "types": "./dist/json.d.cts",
+        "default": "./dist/json.cjs"
+      }
     }
   },
   "scripts": {
-    "build": "tsdown src/fetch.ts --format esm,cjs",
-    "prepublishOnly": "tsdown src/fetch.ts --format esm,cjs",
+    "build": "tsdown src/fetch.ts src/json.ts --format esm,cjs",
+    "prepublishOnly": "tsdown src/fetch.ts src/json.ts --format esm,cjs",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@doublestd/fetch": "workspace:*"
+    "@doublestd/fetch": "workspace:*",
+    "@doublestd/json": "workspace:*"
   },
   "devDependencies": {
     "tsdown": "^0.23.13"
