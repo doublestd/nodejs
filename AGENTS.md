@@ -32,12 +32,13 @@ This repository's own skills:
 
 Installed with the [skills CLI](https://skills.sh) and pinned in `skills-lock.json`:
 
-| Skill                             | From                  | Use it to                                 |
-| --------------------------------- | --------------------- | ----------------------------------------- |
-| `git-policy`                      | `ro80t/github-skills` | Decide whether a git write is allowed     |
-| `open-pr`, `auto-commit-and-push` | `ro80t/github-skills` | Commit and push (only when invoked)       |
-| `fix-coderabbit`                  | `ro80t/github-skills` | Fix CodeRabbit findings on a pull request |
-| `hush`, `hush-review`, `hush-fix` | `ro80t/hush`          | Write, review and fix comments            |
+| Skill                             | From                     | Use it to                                 |
+| --------------------------------- | ------------------------ | ----------------------------------------- |
+| `git-policy`                      | `ro80t/github-skills`    | Decide whether a git write is allowed     |
+| `open-pr`, `auto-commit-and-push` | `ro80t/github-skills`    | Commit and push (only when invoked)       |
+| `fix-coderabbit`                  | `ro80t/github-skills`    | Fix CodeRabbit findings on a pull request |
+| `hush`, `hush-review`, `hush-fix` | `ro80t/hush`             | Write, review and fix comments            |
+| `stack-diagram`                   | `caru-ini/stack-diagram` | Draw architecture and tech-stack diagrams |
 
 Don't edit the installed ones by hand: update them with `pnpm exec skills update`. They are
 excluded from oxfmt so their hashes keep matching the lock file. The skills CLI writes absolute
