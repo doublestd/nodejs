@@ -97,7 +97,8 @@ symlinks into `.claude/skills/`; replace them with relative ones (`../../.agents
   Keep it that way and add new error classes under `src/Error/`.
 - `SafeUrl` is a branded string. Build it with `safeUrl` or `validateSafeUrl`, never `as SafeUrl`
   outside tests.
-- Don't weaken the SSRF guards: DNS pinning, private-address checks on every redirect hop,
+- Don't weaken the SSRF guards: the http(s)-only scheme check on the input URL (Node's `fetch` also
+  reads `data:` and `blob:`; `safeFetch` must not), DNS pinning, private-address checks on every redirect hop,
   stripping `Authorization`/`Cookie` on cross-origin redirects, the body size limit.
 - HTTPS pinning relies on Bun's `tls.serverName` fetch option, which Node ignores. This is a known
   open issue, documented in the package README. Don't claim Node HTTPS support.

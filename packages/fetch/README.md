@@ -25,7 +25,7 @@ import { safeFetch, safeUrl } from "@doublestd/fetch";
 
 const res = await safeFetch(safeUrl`https://example.com/users/${userId}`);
 if (res instanceof Error) {
-  // LocalAddressError | HeaderError | RedirectError | BodySizeError
+  // ProtocolError | LocalAddressError | HeaderError | RedirectError | BodySizeError
   return;
 }
 const text = await res.text();
@@ -74,6 +74,37 @@ if (b === null) return;
 
 Don't cast a string with `as SafeUrl`. It skips the validation.
 
+### URL schemes: only `http:` and `https:`
+
+Node's own `fetch` reads more than HTTP. Following the WHATWG Fetch Standard, it also handles
+`data:` and `blob:` URLs. **`safeFetch` doesn't: it accepts `http:` and `https:` only.**
+
+| Scheme             | Node's `fetch`                            | `safeFetch`                     |
+| ------------------ | ----------------------------------------- | ------------------------------- |
+| `http:` / `https:` | Fetched over the network                  | Fetched, with every guard above |
+| `data:`            | Returns the data embedded in the URL      | `ProtocolError`                 |
+| `blob:`            | Reads a `Blob` registered in this process | `ProtocolError`                 |
+| `about:`, `file:`  | Network error (not implemented in Node)   | `ProtocolError`                 |
+| Anything else      | Network error                             | `ProtocolError`                 |
+
+Why `data:` and `blob:` are refused, even though Node supports them:
+
+- **`data:`** never touches the network, but the URL _is_ the response, so whoever controls the
+  URL controls the body your code treats as fetched content. It would also skip the DNS and address
+  checks entirely, since there is no host.
+- **`blob:`** reads a `Blob` that some code in your process registered with
+  `URL.createObjectURL()`. An untrusted URL that names one would read that memory through your
+  server, the in-process version of SSRF. Node has no origin check for `blob:` URLs.
+
+The scheme is checked before anything else, so no DNS lookup or request happens. Note that the
+`safeUrl` template doesn't check the scheme of its literal part (`validateSafeUrl` does), so
+`` safeUrl`data:...` `` builds a `SafeUrl` that `safeFetch` then refuses with `ProtocolError`.
+Redirects to any scheme other than `http:` or `https:` are refused too, with `HeaderError`, as the
+Fetch Standard requires.
+
+If you need the contents of a `data:` URL or a `Blob` you created yourself, read it directly
+(`await blob.text()`, `Buffer.from(base64, "base64")`) instead of going through a URL.
+
 ## API
 
 ### `safeFetch(input, init?, options?)`
@@ -88,6 +119,7 @@ Returns a `Response`, or `{ response, data }` when `jsonValidateSchema` is set. 
 
 | Error               | When                                                                                                         |
 | ------------------- | ------------------------------------------------------------------------------------------------------------ |
+| `ProtocolError`     | The URL isn't `http:` or `https:`, such as a `data:` or `blob:` URL that Node's `fetch` would accept.        |
 | `LocalAddressError` | The URL or a redirect hop points to a private/local address.                                                 |
 | `HeaderError`       | A redirect has no `Location` header, an invalid one, or points to a non-http(s) URL.                         |
 | `RedirectError`     | There are more than `DEFAULT_MAX_REDIRECT` redirects.                                                        |
@@ -108,7 +140,7 @@ Returns a `Response`, or `{ response, data }` when `jsonValidateSchema` is set. 
 - `isLocalIPv4(host)` / `isLocalIPv6(addr)`: `true` if the IP literal is in a private or reserved range. `isLocalIPv6` also checks IPv4 addresses embedded in IPv6 (mapped, NAT64, 6to4), and returns `true` for malformed input.
 - `isLocalHostname(hostname)`: `true` if any of the hostname's A/AAAA records is private.
 - `resolveHostnameToSafeIp(hostname)`: returns one public IP for the hostname, or `null` if any record is private or the lookup fails.
-- `isHttpProtocol(url)`: `true` for `http:` and `https:` URLs.
+- `isHttpProtocol(url)`: `true` for `http:` and `https:` URLs, the only schemes `safeFetch` accepts.
 - `isValidSize(response)`: `false` if the response body is larger than `MAX_BYTES`.
 
 ## Runtime support
