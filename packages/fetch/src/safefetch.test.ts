@@ -234,7 +234,6 @@ describe("safeFetch", () => {
       },
     });
 
-    // step2 fetch (index 1) should have stripped headers
     const step2Init = fetchMock.mock.calls[1]?.[1] as RequestInit;
     const step2Headers = new Headers(step2Init?.headers);
     expect(step2Headers.get("authorization")).toBeNull();

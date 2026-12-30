@@ -78,6 +78,8 @@ async function resolveToPinnedUrl(
   const headers = new Headers(init.headers);
   headers.set("Host", host);
 
+  // `tls.serverName` is a Bun extension to fetch. Node's fetch ignores it, so there an
+  // HTTPS request to the pinned IP fails certificate validation (see the README).
   const pinnedInit: RequestInit & { tls?: { serverName: string } } = {
     ...init,
     headers,

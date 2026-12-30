@@ -1,3 +1,4 @@
+/** `T` tagged with `Brand`, so a plain `T` isn't assignable to it without a cast. */
 export type Branded<T, Brand> = T & { readonly __brand: Brand };
 
 /**

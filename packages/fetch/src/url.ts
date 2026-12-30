@@ -4,6 +4,10 @@ import { isLocalHostname } from "./dns";
  * Returns true if `host` is an IPv4 literal in a private/reserved range
  * (unspecified, loopback, RFC 1918, CGNAT, link-local, IETF/documentation/benchmarking,
  * multicast, reserved, broadcast). Non-IPv4 input returns false.
+ *
+ * @example
+ * isLocalIPv4("10.0.0.1"); // true
+ * isLocalIPv4("93.184.216.34"); // false
  */
 export function isLocalIPv4(host: string): boolean {
   const parts = host.split(".");
@@ -62,6 +66,10 @@ function expandIPv6(addr: string): number[] | null {
  * Returns true if `addr` is an IPv6 literal in a private/reserved range, or one that embeds an
  * IPv4 address (IPv4-compatible/-mapped/-translated, NAT64, 6to4) whose IPv4 is private.
  * Malformed input fails closed (returns true).
+ *
+ * @example
+ * isLocalIPv6("::ffff:127.0.0.1"); // true — IPv4-mapped loopback
+ * isLocalIPv6("2606:4700::1111"); // false
  */
 export function isLocalIPv6(addr: string): boolean {
   const groups = expandIPv6(addr);
@@ -96,7 +104,7 @@ export function isLocalIPv6(addr: string): boolean {
 /**
  * Returns true if `url` (with or without a scheme) resolves to a
  * local/private address — `localhost`, a private IPv4/IPv6 literal, or a
- * hostname whose DNS records are all private.
+ * hostname with any private DNS record.
  *
  * @example
  * await isLocalUrl("http://169.254.169.254/"); // true — link-local
@@ -115,7 +123,12 @@ export async function isLocalUrl(url: string): Promise<boolean> {
   return await isLocalHostname(hostname);
 }
 
-/** Returns true if `url` parses with an `http:` or `https:` protocol. */
+/**
+ * Returns true if `url` parses with an `http:` or `https:` protocol.
+ *
+ * @example
+ * await isHttpProtocol("javascript:alert(1)"); // false
+ */
 export async function isHttpProtocol(url: string | URL): Promise<boolean> {
   const protocol = URL.parse(url.toString())?.protocol;
 

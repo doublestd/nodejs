@@ -52,14 +52,12 @@ describe("isValidSize", () => {
 
   it("returns false when chunks sum past MAX_BYTES", async () => {
     const half = MAX_BYTES / 2;
-    // total = MAX_BYTES + 1, i.e. over the limit
     const res = new Response(makeStream([half, half, 1]));
     expect(await isValidSize(res)).toBe(false);
   });
 
   it("returns true when chunks sum within the limit", async () => {
     const third = Math.floor(MAX_BYTES / 3);
-    // total <= MAX_BYTES
     const res = new Response(makeStream([third, third, third]));
     expect(await isValidSize(res)).toBe(true);
   });

@@ -2,8 +2,13 @@ import { promises as dns } from "node:dns";
 
 import { isLocalIPv4, isLocalIPv6 } from "./url";
 
-// Resolves all A and AAAA records for a hostname and returns true if any
-// resolved IP falls within a private/reserved range.
+/**
+ * Resolves the hostname's A and AAAA records and returns true if any of
+ * them is a private/reserved address. A failed lookup counts as no records.
+ *
+ * @example
+ * await isLocalHostname("localtest.me"); // true — resolves to 127.0.0.1
+ */
 export async function isLocalHostname(hostname: string): Promise<boolean> {
   const [v4, v6] = await Promise.all([
     dns.resolve4(hostname).catch(() => [] as string[]),
@@ -13,9 +18,17 @@ export async function isLocalHostname(hostname: string): Promise<boolean> {
   return v4.some((ip) => isLocalIPv4(ip)) || v6.some((ip) => isLocalIPv6(ip));
 }
 
-// Resolves a hostname to a single safe (non-private) IP for direct connection.
-// Returns null if any resolved IP is private/reserved or if DNS resolution fails.
-// The returned IP is used to pin fetch() connections and prevent DNS rebinding.
+/**
+ * Resolves a hostname to one public IP to connect to directly, so the
+ * address can't change between the check and the request (DNS rebinding).
+ *
+ * @returns The first A record, else the first AAAA record, or `null` if any
+ * record is private/reserved, the lookup fails or there are no records.
+ *
+ * @example
+ * const ip = await resolveHostnameToSafeIp("example.com");
+ * if (ip === null) return; // private, or unresolvable
+ */
 export async function resolveHostnameToSafeIp(hostname: string): Promise<string | null> {
   const [v4, v6] = await Promise.all([
     dns.resolve4(hostname).catch(() => [] as string[]),
