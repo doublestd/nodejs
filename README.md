@@ -35,12 +35,13 @@ library. Install the one you need, or all of them through `doublestd`.
 Some things look like they should be one built-in call away, and aren't. You end up copying the
 same fragile helper between projects, or skipping the hard part.
 
-| You'd expect Node.js to have                      | What it actually gives you                                      | doublestd                                         |
-| ------------------------------------------------- | --------------------------------------------------------------- | ------------------------------------------------- |
-| A `fetch` that's safe for untrusted URLs          | `fetch`, which happily requests `169.254.169.254`               | `safeFetch` in `doublestd/fetch`                  |
-| A parser for JSONC and JSONL                      | `JSON.parse`, which throws on comments and reads only one value | `parseJsonc` and `parseJsonl` in `doublestd/json` |
-| A typed, validated `process.env`                  | `Record<string, string \| undefined>`                           | `parseEnv` in `doublestd/env`                     |
-| Errors as values, and a real `Error` from `catch` | `try`/`catch`, where `e` is `unknown`                           | `attempt` and `toError` in `doublestd/error`      |
+| You'd expect Node.js to have                      | What it actually gives you                                      | doublestd                                                            |
+| ------------------------------------------------- | --------------------------------------------------------------- | -------------------------------------------------------------------- |
+| A `fetch` that's safe for untrusted URLs          | `fetch`, which happily requests `169.254.169.254`               | `safeFetch` in `doublestd/fetch`                                     |
+| A parser for JSONC and JSONL                      | `JSON.parse`, which throws on comments and reads only one value | `parseJsonc` and `parseJsonl` in `doublestd/json`                    |
+| A YAML and TOML parser                            | Nothing                                                         | `parseYaml` and `parseToml` in `doublestd/yaml` and `doublestd/toml` |
+| A typed, validated `process.env`                  | `Record<string, string \| undefined>`                           | `parseEnv` in `doublestd/env`                                        |
+| Errors as values, and a real `Error` from `catch` | `try`/`catch`, where `e` is `unknown`                           | `attempt` and `toError` in `doublestd/error`                         |
 
 Every package follows the same rules:
 
@@ -62,6 +63,8 @@ Missing something Node.js should have? [Suggest it](https://github.com/doublestd
 | [`@doublestd/env`](packages/env)     | [![npm](https://img.shields.io/npm/v/@doublestd/env?color=4F7CFF)](https://www.npmjs.com/package/@doublestd/env)     | Validate process.env with any Standard Schema library and get typed config back, with errors as values.                                       |
 | [`@doublestd/error`](packages/error) | [![npm](https://img.shields.io/npm/v/@doublestd/error?color=4F7CFF)](https://www.npmjs.com/package/@doublestd/error) | Turn thrown values into returned errors: attempt() for sync and async code, and toError() for unknown catch values.                           |
 | [`@doublestd/json`](packages/json)   | [![npm](https://img.shields.io/npm/v/@doublestd/json?color=4F7CFF)](https://www.npmjs.com/package/@doublestd/json)   | JSON, JSONC and JSONL parsers, file readers and a JSONL stream reader that return errors as values, with optional Standard Schema validation. |
+| [`@doublestd/toml`](packages/toml)   | [![npm](https://img.shields.io/npm/v/@doublestd/toml?color=4F7CFF)](https://www.npmjs.com/package/@doublestd/toml)   | TOML parser and file reader that returns errors as values, with optional Standard Schema validation.                                          |
+| [`@doublestd/yaml`](packages/yaml)   | [![npm](https://img.shields.io/npm/v/@doublestd/yaml?color=4F7CFF)](https://www.npmjs.com/package/@doublestd/yaml)   | YAML parser and file reader, including multi-document streams, that returns errors as values, with optional Standard Schema validation.       |
 
 ## 🚀 Quick start
 
@@ -109,6 +112,8 @@ packages/env/         @doublestd/env
 packages/error/       @doublestd/error
 packages/fetch/       @doublestd/fetch
 packages/json/        @doublestd/json
+packages/toml/        @doublestd/toml
+packages/yaml/        @doublestd/yaml
 tsconfig.base.json    Compiler options every package extends
 tsdown.config.base.ts Build options every package extends
 assets/               Logo (dark and light)

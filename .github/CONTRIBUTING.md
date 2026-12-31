@@ -89,6 +89,8 @@ chore(deps): bump tsdown to 0.24.0
 | `packages/error/`       | `@doublestd/error`                                          |
 | `packages/fetch/`       | `@doublestd/fetch`                                          |
 | `packages/json/`        | `@doublestd/json`                                           |
+| `packages/toml/`        | `@doublestd/toml`                                           |
+| `packages/yaml/`        | `@doublestd/yaml`                                           |
 | `tsconfig.base.json`    | Compiler options every package extends                      |
 | `tsdown.config.base.ts` | Build options every package extends                         |
 | `assets/`               | Logo (dark and light)                                       |
