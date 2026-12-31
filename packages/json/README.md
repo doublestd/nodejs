@@ -216,3 +216,9 @@ The `stream*` functions have no `Sync` version.
 ### Helpers
 
 - `stripJsonc(text)`: turns JSONC into plain JSON, or returns a `JsonParseError` for an unterminated block comment. Comments become spaces, so error positions still match the original text.
+
+## If Node.js adds it
+
+doublestd fills gaps in Node.js. If Node.js ships an official API that does the same job as a
+function in this package, that function may be deprecated and then removed from `@doublestd/json` in a
+later major version, with the changelog pointing to the built-in replacement.

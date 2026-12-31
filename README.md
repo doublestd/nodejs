@@ -51,6 +51,9 @@ Every package follows the same rules:
   about.
 - **Errors as values.** Expected failures are returned, typed, instead of thrown.
 - **Small.** Few or no runtime dependencies, ESM and CommonJS, full type definitions.
+- **Gone when Node.js catches up.** If Node.js ships an official API that does the same job, the
+  doublestd version may be deprecated and then removed in a later major version, with the
+  changelog pointing to the built-in replacement.
 
 Missing something Node.js should have? [Suggest it](https://github.com/doublestd/nodejs/issues/new?template=feature_request.yml).
 

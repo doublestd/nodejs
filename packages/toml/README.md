@@ -90,6 +90,12 @@ checks can't run synchronously: they throw a `TypeError` for it.
 | `readToml(path, schema?)`       | as `parseToml`, or the `fs` error                     |
 | `parseTomlSync`, `readTomlSync` | the same, without the `Promise`                       |
 
+## If Node.js adds it
+
+doublestd fills gaps in Node.js. If Node.js ships an official API that does the same job as a
+function in this package, that function may be deprecated and then removed from `@doublestd/toml` in a
+later major version, with the changelog pointing to the built-in replacement.
+
 ## Respect
 
 - [smol-toml](https://www.npmjs.com/package/smol-toml)

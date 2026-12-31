@@ -96,6 +96,12 @@ it never changes an object's prototype.
 | `readYamlAll(path, schema?)`                                           | as `parseYamlAll`, or the `fs` error                    |
 | `parseYamlSync`, `parseYamlAllSync`, `readYamlSync`, `readYamlAllSync` | the same, without the `Promise`                         |
 
+## If Node.js adds it
+
+doublestd fills gaps in Node.js. If Node.js ships an official API that does the same job as a
+function in this package, that function may be deprecated and then removed from `@doublestd/yaml` in a
+later major version, with the changelog pointing to the built-in replacement.
+
 ## Respect
 
 - [yaml](https://www.npmjs.com/package/yaml)

@@ -147,3 +147,9 @@ Returns a `Response`, or `{ response, data }` when `jsonValidateSchema` is set. 
 ## Runtime support
 
 For HTTPS, `safeFetch` connects to the resolved IP. It sends the original hostname through the `tls.serverName` option of `fetch`, which only Bun supports. Node's `fetch` ignores this option, so on Node HTTPS requests to a hostname are expected to fail certificate validation. Plain HTTP and requests to IP literals don't use this option.
+
+## If Node.js adds it
+
+doublestd fills gaps in Node.js. If Node.js ships an official API that does the same job as a
+function in this package, that function may be deprecated and then removed from `@doublestd/fetch` in a
+later major version, with the changelog pointing to the built-in replacement.
