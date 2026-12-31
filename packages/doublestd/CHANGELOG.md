@@ -1,5 +1,26 @@
 # doublestd
 
+## 0.2.0
+
+### Minor Changes
+
+- 42330a2: feat(yaml, toml): add parseYaml, parseYamlAll, parseToml and their file readers and Sync versions, which return errors as values and validate with an optional Standard Schema
+
+### Patch Changes
+
+- a827001: docs: update README to clarify safeFetch URL restrictions and ProtocolError handling
+- c67d867: docs: add deprecation notice for functions if Node.js adds official APIs
+- Updated dependencies [46ca15c]
+- Updated dependencies [a827001]
+- Updated dependencies [c67d867]
+- Updated dependencies [42330a2]
+  - @doublestd/fetch@0.2.0
+  - @doublestd/env@0.1.1
+  - @doublestd/error@0.1.1
+  - @doublestd/json@0.1.1
+  - @doublestd/toml@0.1.0
+  - @doublestd/yaml@0.1.0
+
 ## 0.1.0
 
 ### Minor Changes

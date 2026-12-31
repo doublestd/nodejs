@@ -1,6 +1,6 @@
 {
   "name": "@doublestd/json",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "JSON, JSONC and JSONL parsers, file readers and a JSONL stream reader that return errors as values, with optional Standard Schema validation.",
   "keywords": [
     "json",
