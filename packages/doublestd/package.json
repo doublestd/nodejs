@@ -1,6 +1,6 @@
 {
   "name": "doublestd",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "The features you would expect Node.js to have, but it does not, in one install.",
   "keywords": [
     "dotenv",
