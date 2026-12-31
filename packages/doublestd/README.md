@@ -34,7 +34,21 @@ lookup. See [URL schemes](https://github.com/doublestd/nodejs/tree/main/packages
 | `doublestd/toml`  | [`@doublestd/toml`](https://github.com/doublestd/nodejs/tree/main/packages/toml)   | TOML parser and file reader that returns errors as values, with optional Standard Schema validation.                                          |
 | `doublestd/yaml`  | [`@doublestd/yaml`](https://github.com/doublestd/nodejs/tree/main/packages/yaml)   | YAML parser and file reader, including multi-document streams, that returns errors as values, with optional Standard Schema validation.       |
 
-There is no root export: `import ... from "doublestd"` doesn't work. Import from a subpath.
+The root export holds each package as a namespace, named after its subpath. Subpath imports are
+still the recommended form: they load only that package.
+
+```ts
+import { fetch, json } from "doublestd";
+
+const res = await fetch.safeFetch(fetch.safeUrl`https://example.com`);
+const config = await json.parseJsonc(text);
+```
+
+Each package keeps its own error classes, so `fetch.ValidationError` and `json.ValidationError`
+are different classes. With ESM and a bundler, the namespaces you don't use are tree-shaken.
+
+The `fetch` namespace shadows the global `fetch` in that module. Rename it if you need both:
+`import { fetch as std } from "doublestd"`.
 
 If you only need one package, you can install it directly instead, e.g. `npm install @doublestd/fetch`.
 
