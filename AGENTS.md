@@ -84,7 +84,9 @@ symlinks into `.claude/skills/`; replace them with relative ones (`../../.agents
 - `doublestd`'s typecheck and build read `@doublestd/*` from their built `dist`. Turbo builds
   dependencies first (`dependsOn: ["^build"]`); running `tsc` in `packages/doublestd` alone
   before a build fails.
-- `doublestd` has no root export on purpose. Add subpaths only.
+- `doublestd`'s root export (`src/index.ts`) holds one namespace per package
+  (`export * as fetch from "@doublestd/fetch"`), never `export *`: packages share names such as
+  `ValidationError`. A new package gets a subpath and a namespace line there.
 - Dependency versions live in the `catalog` of `pnpm-workspace.yaml`. Packages refer to them as
   `"catalog:"`; add or bump a version there, not in a package's `package.json`.
 - Runtime dependencies end up in users' installs. `@doublestd/fetch` depends only on

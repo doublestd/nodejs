@@ -39,6 +39,7 @@ Then run `pnpm install` from the root.
 In `packages/doublestd`:
 
 - `src/<name>.ts`: `export * from "@doublestd/<name>";`
+- `src/index.ts`: add `export * as <name> from "@doublestd/<name>";`, in alphabetical order
 - `package.json`:
   - add `"@doublestd/<name>": "workspace:*"` to `dependencies`,
   - add a `./<name>` entry to `exports`, shaped like `./fetch` (`import` → `dist/<name>.mjs` and
