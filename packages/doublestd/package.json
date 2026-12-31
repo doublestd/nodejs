@@ -14,7 +14,9 @@
     "nodejs",
     "ssrf",
     "standard-library",
-    "stdlib"
+    "stdlib",
+    "toml",
+    "yaml"
   ],
   "homepage": "https://github.com/doublestd/nodejs/tree/main/packages/doublestd#readme",
   "bugs": {
@@ -71,6 +73,26 @@
         "types": "./dist/json.d.cts",
         "default": "./dist/json.cjs"
       }
+    },
+    "./toml": {
+      "import": {
+        "types": "./dist/toml.d.mts",
+        "default": "./dist/toml.mjs"
+      },
+      "require": {
+        "types": "./dist/toml.d.cts",
+        "default": "./dist/toml.cjs"
+      }
+    },
+    "./yaml": {
+      "import": {
+        "types": "./dist/yaml.d.mts",
+        "default": "./dist/yaml.mjs"
+      },
+      "require": {
+        "types": "./dist/yaml.d.cts",
+        "default": "./dist/yaml.cjs"
+      }
     }
   },
   "publishConfig": {
@@ -86,7 +108,9 @@
     "@doublestd/env": "workspace:*",
     "@doublestd/error": "workspace:*",
     "@doublestd/fetch": "workspace:*",
-    "@doublestd/json": "workspace:*"
+    "@doublestd/json": "workspace:*",
+    "@doublestd/toml": "workspace:*",
+    "@doublestd/yaml": "workspace:*"
   },
   "devDependencies": {
     "tsdown": "catalog:"

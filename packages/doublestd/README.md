@@ -27,6 +27,8 @@ This is the same as importing from `@doublestd/fetch`.
 | `doublestd/env`   | [`@doublestd/env`](https://github.com/doublestd/nodejs/tree/main/packages/env)     | Validate process.env with any Standard Schema library and get typed config back, with errors as values.                                       |
 | `doublestd/error` | [`@doublestd/error`](https://github.com/doublestd/nodejs/tree/main/packages/error) | Turn thrown values into returned errors: attempt() for sync and async code, and toError() for unknown catch values.                           |
 | `doublestd/json`  | [`@doublestd/json`](https://github.com/doublestd/nodejs/tree/main/packages/json)   | JSON, JSONC and JSONL parsers, file readers and a JSONL stream reader that return errors as values, with optional Standard Schema validation. |
+| `doublestd/toml`  | [`@doublestd/toml`](https://github.com/doublestd/nodejs/tree/main/packages/toml)   | TOML parser and file reader that returns errors as values, with optional Standard Schema validation.                                          |
+| `doublestd/yaml`  | [`@doublestd/yaml`](https://github.com/doublestd/nodejs/tree/main/packages/yaml)   | YAML parser and file reader, including multi-document streams, that returns errors as values, with optional Standard Schema validation.       |
 
 There is no root export: `import ... from "doublestd"` doesn't work. Import from a subpath.
 
