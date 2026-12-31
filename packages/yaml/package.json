@@ -1,6 +1,6 @@
 {
   "name": "@doublestd/yaml",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "A YAML parser and file reader that returns errors as values, with optional Standard Schema validation.",
   "keywords": [
     "config",
