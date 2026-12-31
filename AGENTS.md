@@ -113,6 +113,13 @@ symlinks into `.claude/skills/`; replace them with relative ones (`../../.agents
 - Bad input, failed reads and failed validation are returned as values. The only throw is the
   `TypeError` from a `*Sync` function given an async schema: that's a caller bug.
 
+## `@doublestd/yaml` and `@doublestd/toml`
+
+- They follow the `@doublestd/json` rules above (async + `*Sync`, errors as values).
+- Parsing is delegated to `yaml` and `smol-toml`; don't write a parser. Keep the safe settings:
+  `yaml` with its default core schema and alias limit, read through `parseAllDocuments` (it
+  collects errors and never calls `process.emitWarning`).
+
 ## Docs
 
 - Code, comments, READMEs and changesets are in English.

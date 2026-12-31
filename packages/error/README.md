@@ -60,3 +60,9 @@ returning its promise gives the `Error` synchronously, so `await` the result rat
 
 Never throws, even for a value whose inspection throws. Error-like objects (`{ name, message }`) are
 not errors and get wrapped.
+
+## If Node.js adds it
+
+doublestd fills gaps in Node.js. If Node.js ships an official API that does the same job as a
+function in this package, that function may be deprecated and then removed from `@doublestd/error` in a
+later major version, with the changelog pointing to the built-in replacement.

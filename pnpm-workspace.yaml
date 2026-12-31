@@ -6,6 +6,8 @@ packages:
 catalog:
   "@standard-schema/spec": ^1.1.0
   "@types/node": ^26.6.12
+  smol-toml: ^1.9.1
   tsdown: ^0.23.13
   vitest: ^5.1.2
+  yaml: ^2.9.1
   zod: ^4.6.7

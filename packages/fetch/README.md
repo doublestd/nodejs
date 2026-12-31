@@ -5,6 +5,7 @@ untrusted source. Point plain `fetch` at one and it will happily request your cl
 endpoint or an internal service. `safeFetch` is that missing `fetch`:
 
 - Resolves DNS first, rejects private/local addresses, and connects to the resolved IP, so DNS rebinding can't swap the target.
+- Fetches only `http:` and `https:` URLs. Node's `fetch` also reads `data:` and `blob:` URLs; `safeFetch` refuses them with a `ProtocolError` (see [URL schemes](#url-schemes-only-http-and-https)).
 - Follows redirects manually and checks every hop. Drops `Authorization` and `Cookie` on cross-origin redirects.
 - Limits the response body size, the request time, and the number of redirects.
 - Returns errors as values instead of throwing them.
@@ -146,3 +147,9 @@ Returns a `Response`, or `{ response, data }` when `jsonValidateSchema` is set. 
 ## Runtime support
 
 For HTTPS, `safeFetch` connects to the resolved IP. It sends the original hostname through the `tls.serverName` option of `fetch`, which only Bun supports. Node's `fetch` ignores this option, so on Node HTTPS requests to a hostname are expected to fail certificate validation. Plain HTTP and requests to IP literals don't use this option.
+
+## If Node.js adds it
+
+doublestd fills gaps in Node.js. If Node.js ships an official API that does the same job as a
+function in this package, that function may be deprecated and then removed from `@doublestd/fetch` in a
+later major version, with the changelog pointing to the built-in replacement.

@@ -134,3 +134,9 @@ Same parameters as `parseEnv`. Returns a `Promise` of the schema's output, and r
 Each issue's text comes from your schema library, and some libraries include the received value in
 their default messages (valibot, arktype). zod's defaults don't. If a variable holds a secret, check
 your library's messages or give that field a custom one before logging `message`.
+
+## If Node.js adds it
+
+doublestd fills gaps in Node.js. If Node.js ships an official API that does the same job as a
+function in this package, that function may be deprecated and then removed from `@doublestd/env` in a
+later major version, with the changelog pointing to the built-in replacement.
