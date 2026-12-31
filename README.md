@@ -81,6 +81,10 @@ if (res instanceof Error) return;
 const text = await res.text();
 ```
 
+`safeFetch` only fetches `http:` and `https:` URLs. Node's `fetch` also reads `data:` and `blob:`
+URLs; `safeFetch` returns a `ProtocolError` for them, and for any other scheme, before any DNS
+lookup. See [URL schemes](https://github.com/doublestd/nodejs/tree/main/packages/fetch#url-schemes-only-http-and-https).
+
 Each package's README has the full API.
 
 ## 🛠 Development

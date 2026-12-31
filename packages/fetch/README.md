@@ -5,6 +5,7 @@ untrusted source. Point plain `fetch` at one and it will happily request your cl
 endpoint or an internal service. `safeFetch` is that missing `fetch`:
 
 - Resolves DNS first, rejects private/local addresses, and connects to the resolved IP, so DNS rebinding can't swap the target.
+- Fetches only `http:` and `https:` URLs. Node's `fetch` also reads `data:` and `blob:` URLs; `safeFetch` refuses them with a `ProtocolError` (see [URL schemes](#url-schemes-only-http-and-https)).
 - Follows redirects manually and checks every hop. Drops `Authorization` and `Cookie` on cross-origin redirects.
 - Limits the response body size, the request time, and the number of redirects.
 - Returns errors as values instead of throwing them.
