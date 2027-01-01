@@ -40,7 +40,7 @@ same fragile helper between projects, or skipping the hard part.
 | A `fetch` that's safe for untrusted URLs          | `fetch`, which happily requests `169.254.169.254`               | `safeFetch` in `doublestd/fetch`                                     |
 | A parser for JSONC and JSONL                      | `JSON.parse`, which throws on comments and reads only one value | `parseJsonc` and `parseJsonl` in `doublestd/json`                    |
 | A YAML and TOML parser                            | Nothing                                                         | `parseYaml` and `parseToml` in `doublestd/yaml` and `doublestd/toml` |
-| A `path.join` that stays inside a directory       | `path.join`, which follows `../../etc/passwd` anywhere          | `safeJoin` and `safeResolve` in `doublestd/path`                     |
+| A `path.join` that stays inside a directory       | `path.join`, which follows `..` out of any directory            | `safeJoin` and `safeResolve` in `doublestd/path`                     |
 | A typed, validated `process.env`                  | `Record<string, string \| undefined>`                           | `parseEnv` in `doublestd/env`                                        |
 | Errors as values, and a real `Error` from `catch` | `try`/`catch`, where `e` is `unknown`                           | `attempt` and `toError` in `doublestd/error`                         |
 
