@@ -126,5 +126,8 @@ symlinks into `.claude/skills/`; replace them with relative ones (`../../.agents
 
 - Code, comments, READMEs and changesets are in English.
 - Comments follow the `hush` skill: self-documenting names, short comments that explain why.
+- Don't write attack strings such as `../../etc/passwd` in a package's README. npm sends the README
+  in the publish request, and Cloudflare in front of the registry blocks it with a bare `403`
+  (`npm` hides the block page; `pnpm` shows it). `..` or `/etc/passwd` alone pass.
 - When a package is added or its purpose changes, update the tables in `README.md` and
   `packages/doublestd/README.md`.

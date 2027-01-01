@@ -1,9 +1,9 @@
 # @doublestd/path
 
-`path.join(uploads, name)` with a `name` a user sent you can point anywhere: `../../etc/passwd`,
-or a symlink that leads out. Node.js has no built-in way to join a path and stay inside a
-directory. `@doublestd/path` adds safe versions of `path.join` and `path.resolve`, each with an
-async and a sync twin, that return the path or an error as a value:
+`path.join(uploads, name)` with a `name` a user sent you can point anywhere: a few `..` segments
+climb out of `uploads`, or a symlink leads out. Node.js has no built-in way to join a path and
+stay inside a directory. `@doublestd/path` adds safe versions of `path.join` and `path.resolve`,
+each with an async and a sync twin, that return the path or an error as a value:
 
 - `safeJoin` / `safeJoinSync`: `path.join` that can't leave `base`.
 - `safeResolve` / `safeResolveSync`: `path.resolve` that can't leave `base`, not even through a
