@@ -40,6 +40,7 @@ same fragile helper between projects, or skipping the hard part.
 | A `fetch` that's safe for untrusted URLs          | `fetch`, which happily requests `169.254.169.254`               | `safeFetch` in `doublestd/fetch`                                     |
 | A parser for JSONC and JSONL                      | `JSON.parse`, which throws on comments and reads only one value | `parseJsonc` and `parseJsonl` in `doublestd/json`                    |
 | A YAML and TOML parser                            | Nothing                                                         | `parseYaml` and `parseToml` in `doublestd/yaml` and `doublestd/toml` |
+| A `path.join` that stays inside a directory       | `path.join`, which follows `../../etc/passwd` anywhere          | `safeJoin` and `safeResolve` in `doublestd/path`                     |
 | A typed, validated `process.env`                  | `Record<string, string \| undefined>`                           | `parseEnv` in `doublestd/env`                                        |
 | Errors as values, and a real `Error` from `catch` | `try`/`catch`, where `e` is `unknown`                           | `attempt` and `toError` in `doublestd/error`                         |
 
@@ -63,9 +64,11 @@ Missing something Node.js should have? [Suggest it](https://github.com/doublestd
 | ------------------------------------ | -------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
 | [`doublestd`](packages/doublestd)    | [![npm](https://img.shields.io/npm/v/doublestd?color=4F7CFF)](https://www.npmjs.com/package/doublestd)               | Every doublestd package in one install, e.g. `doublestd/fetch`.                                                                               |
 | [`@doublestd/fetch`](packages/fetch) | [![npm](https://img.shields.io/npm/v/@doublestd/fetch?color=4F7CFF)](https://www.npmjs.com/package/@doublestd/fetch) | `fetch` that's safe to call with untrusted URLs: SSRF guard, redirect checks, size limits and JSON validation.                                |
+| [`@doublestd/async`](packages/async) | [![npm](https://img.shields.io/npm/v/@doublestd/async?color=4F7CFF)](https://www.npmjs.com/package/@doublestd/async) | Turn a synchronous function into one that returns a Promise, with its parameter types kept.                                                   |
 | [`@doublestd/env`](packages/env)     | [![npm](https://img.shields.io/npm/v/@doublestd/env?color=4F7CFF)](https://www.npmjs.com/package/@doublestd/env)     | Validate process.env with any Standard Schema library and get typed config back, with errors as values.                                       |
 | [`@doublestd/error`](packages/error) | [![npm](https://img.shields.io/npm/v/@doublestd/error?color=4F7CFF)](https://www.npmjs.com/package/@doublestd/error) | Turn thrown values into returned errors: attempt() for sync and async code, and toError() for unknown catch values.                           |
 | [`@doublestd/json`](packages/json)   | [![npm](https://img.shields.io/npm/v/@doublestd/json?color=4F7CFF)](https://www.npmjs.com/package/@doublestd/json)   | JSON, JSONC and JSONL parsers, file readers and a JSONL stream reader that return errors as values, with optional Standard Schema validation. |
+| [`@doublestd/path`](packages/path)   | [![npm](https://img.shields.io/npm/v/@doublestd/path?color=4F7CFF)](https://www.npmjs.com/package/@doublestd/path)   | Join untrusted path segments onto a base directory without escaping it, through `..` or symlinks, with errors as values.                      |
 | [`@doublestd/toml`](packages/toml)   | [![npm](https://img.shields.io/npm/v/@doublestd/toml?color=4F7CFF)](https://www.npmjs.com/package/@doublestd/toml)   | TOML parser and file reader that returns errors as values, with optional Standard Schema validation.                                          |
 | [`@doublestd/yaml`](packages/yaml)   | [![npm](https://img.shields.io/npm/v/@doublestd/yaml?color=4F7CFF)](https://www.npmjs.com/package/@doublestd/yaml)   | YAML parser and file reader, including multi-document streams, that returns errors as values, with optional Standard Schema validation.       |
 
@@ -115,10 +118,12 @@ pnpm build
 
 ```text
 packages/doublestd/   Umbrella package: re-exports every package as a subpath
+packages/async/       @doublestd/async
 packages/env/         @doublestd/env
 packages/error/       @doublestd/error
 packages/fetch/       @doublestd/fetch
 packages/json/        @doublestd/json
+packages/path/        @doublestd/path
 packages/toml/        @doublestd/toml
 packages/yaml/        @doublestd/yaml
 tsconfig.base.json    Compiler options every package extends

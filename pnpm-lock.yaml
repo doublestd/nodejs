@@ -231,8 +231,20 @@ importers:
         specifier: ^7.1.2
         version: 7.1.2
 
+  packages/async:
+    devDependencies:
+      tsdown:
+        specifier: 'catalog:'
+        version: 0.23.13(typescript@7.1.2)
+      vitest:
+        specifier: 'catalog:'
+        version: 5.1.2(@types/node@26.6.12)(vite@8.4.6(@types/node@26.6.12)(yaml@2.9.1))
+
   packages/doublestd:
     dependencies:
+      '@doublestd/async':
+        specifier: workspace:*
+        version: link:../async
       '@doublestd/env':
         specifier: workspace:*
         version: link:../env
@@ -245,6 +257,9 @@ importers:
       '@doublestd/json':
         specifier: workspace:*
         version: link:../json
+      '@doublestd/path':
+        specifier: workspace:*
+        version: link:../path
       '@doublestd/toml':
         specifier: workspace:*
         version: link:../toml
@@ -324,6 +339,22 @@ importers:
       zod:
         specifier: 'catalog:'
         version: 4.6.7
+
+  packages/path:
+    dependencies:
+      '@doublestd/async':
+        specifier: workspace:*
+        version: link:../async
+    devDependencies:
+      '@types/node':
+        specifier: 'catalog:'
+        version: 26.6.12
+      tsdown:
+        specifier: 'catalog:'
+        version: 0.23.13(typescript@7.1.2)
+      vitest:
+        specifier: 'catalog:'
+        version: 5.1.2(@types/node@26.6.12)(vite@8.4.6(@types/node@26.6.12)(yaml@2.9.1))
 
   packages/toml:
     dependencies:
