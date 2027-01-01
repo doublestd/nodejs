@@ -1,0 +1,58 @@
+{
+  "name": "@doublestd/async",
+  "version": "0.0.0",
+  "description": "Turn a synchronous function into one that returns a Promise, with its parameter types kept.",
+  "keywords": [
+    "async",
+    "promise",
+    "promise-try",
+    "promisify"
+  ],
+  "homepage": "https://github.com/doublestd/nodejs/tree/main/packages/async#readme",
+  "bugs": {
+    "url": "https://github.com/doublestd/nodejs/issues"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/doublestd/nodejs.git",
+    "directory": "packages/async"
+  },
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.cts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.mts",
+        "default": "./dist/index.mjs"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    }
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "test": "vitest run",
+    "prepublishOnly": "tsdown",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "tsdown": "catalog:",
+    "vitest": "catalog:"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}
