@@ -1,6 +1,6 @@
 {
   "name": "@doublestd/async",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Turn a synchronous function into one that returns a Promise, with its parameter types kept.",
   "keywords": [
     "async",

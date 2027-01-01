@@ -1,6 +1,6 @@
 {
   "name": "@doublestd/path",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Join untrusted path segments onto a base directory without escaping it, through `..` or symlinks, with errors as values.",
   "keywords": [
     "directory-traversal",
