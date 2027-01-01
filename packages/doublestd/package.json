@@ -3,6 +3,7 @@
   "version": "0.3.0",
   "description": "The features you would expect Node.js to have, but it does not, in one install.",
   "keywords": [
+    "async",
     "dotenv",
     "env",
     "error",
@@ -12,6 +13,9 @@
     "jsonc",
     "jsonl",
     "nodejs",
+    "path",
+    "path-traversal",
+    "promise",
     "ssrf",
     "standard-library",
     "stdlib",
@@ -45,6 +49,16 @@
       "require": {
         "types": "./dist/index.d.cts",
         "default": "./dist/index.cjs"
+      }
+    },
+    "./async": {
+      "import": {
+        "types": "./dist/async.d.mts",
+        "default": "./dist/async.mjs"
+      },
+      "require": {
+        "types": "./dist/async.d.cts",
+        "default": "./dist/async.cjs"
       }
     },
     "./env": {
@@ -87,6 +101,16 @@
         "default": "./dist/json.cjs"
       }
     },
+    "./path": {
+      "import": {
+        "types": "./dist/path.d.mts",
+        "default": "./dist/path.mjs"
+      },
+      "require": {
+        "types": "./dist/path.d.cts",
+        "default": "./dist/path.cjs"
+      }
+    },
     "./toml": {
       "import": {
         "types": "./dist/toml.d.mts",
@@ -118,10 +142,12 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@doublestd/async": "workspace:*",
     "@doublestd/env": "workspace:*",
     "@doublestd/error": "workspace:*",
     "@doublestd/fetch": "workspace:*",
     "@doublestd/json": "workspace:*",
+    "@doublestd/path": "workspace:*",
     "@doublestd/toml": "workspace:*",
     "@doublestd/yaml": "workspace:*"
   },

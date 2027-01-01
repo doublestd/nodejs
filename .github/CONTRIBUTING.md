@@ -85,10 +85,12 @@ chore(deps): bump tsdown to 0.24.0
 | Path                    | Purpose                                                     |
 | ----------------------- | ----------------------------------------------------------- |
 | `packages/doublestd/`   | Umbrella package that re-exports every package as a subpath |
+| `packages/async/`       | `@doublestd/async`                                          |
 | `packages/env/`         | `@doublestd/env`                                            |
 | `packages/error/`       | `@doublestd/error`                                          |
 | `packages/fetch/`       | `@doublestd/fetch`                                          |
 | `packages/json/`        | `@doublestd/json`                                           |
+| `packages/path/`        | `@doublestd/path`                                           |
 | `packages/toml/`        | `@doublestd/toml`                                           |
 | `packages/yaml/`        | `@doublestd/yaml`                                           |
 | `tsconfig.base.json`    | Compiler options every package extends                      |
